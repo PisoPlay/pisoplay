@@ -1,0 +1,379 @@
+<!-- GemRush GR loyalty v3 - smaller lobby bar -->
+<!DOCTYPE html>
+<html lang="tl"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>GEM RUSH</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;font-family:Arial,sans-serif}
+body{margin:0;background:#04150d;color:#fff;text-align:center;overflow-x:hidden}
+.header{display:flex;align-items:center;justify-content:flex-start;background:#06281a;padding:4px 10px;border-bottom:2px solid #00e676}
+.lobbyBtn{background:#00e676;color:#00240f;border:none;border-radius:8px;padding:6px 14px;font-weight:900}
+.balBox{background:#0a3524;border:1px solid #00e676;border-radius:20px;padding:7px 12px;font-weight:900;color:#69f0ae}
+.title{font-size:34px;font-weight:900;color:#69f0ae;text-shadow:0 0 18px #00c853;margin-top:4px;letter-spacing:2px}
+.sub{font-size:12px;color:#a7ffeb}.stats{font-size:11px;color:#9e9e9e;margin-top:3px}.stats span{color:#69f0ae;font-weight:900}
+.wrap{width:100%;max-width:420px;margin:8px auto;padding:0 8px}
+.board{display:flex;gap:6px;overflow:hidden;background:linear-gradient(#0a3524,#04150d);border:2px solid #00c853;border-radius:14px;padding:8px}
+.col{flex:1;display:flex;flex-direction:column;gap:6px}
+.cell{height:92px;background:#e8f5e9;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:box-shadow .2s}
+@keyframes dropIn{0%{transform:translateY(-330px);opacity:0}60%{transform:translateY(8px);opacity:1}80%{transform:translateY(-5px)}100%{transform:translateY(0);opacity:1}}
+.cell.drop{animation:dropIn .55s ease-out both}
+.cell.win{transform:scale(1.08);box-shadow:0 0 16px #00e676,0 0 8px #fff;z-index:2}
+.gem{width:46px;height:46px;clip-path:polygon(50% 0,100% 35%,50% 100%,0 35%);box-shadow:inset 0 0 10px #fff}
+.gname{font-size:9px;font-weight:900;color:#263238;margin-top:4px;letter-spacing:.5px}
+.wild{background:radial-gradient(circle,#00e676,#00695c);width:100%;height:100%;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900}
+.scatter{background:radial-gradient(circle at 35% 30%,#fff8b0,#ffd700 50%,#b87a00);width:64px;height:64px;border-radius:50%;border:3px solid #fff3a6;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5a2e00;font-weight:900;font-size:9px}
+#msg{min-height:24px;font-weight:900;color:#69f0ae;margin:6px}
+.bottom{position:fixed;left:0;right:0;bottom:0;max-width:420px;margin:0 auto;background:linear-gradient(#0a3524,#04150d);border-top:2px solid #00e676;padding:6px 10px 10px;z-index:50}
+.winLine{font-weight:900}.winLine span{color:#69f0ae}
+.controls{display:flex;align-items:center;justify-content:flex-start;margin-top:4px}
+.ctrl{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;color:#fff;width:54px;font-size:11px;font-weight:700}
+.ctrl .ico{width:38px;height:38px;border-radius:50%;background:#123d2a;border:1px solid #00c853;display:flex;align-items:center;justify-content:center;font-size:19px}
+.ctrl.active .ico{background:#00e676;color:#00240f;box-shadow:0 0 10px #00e676}
+.spinBtn{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ccff90,#00c853 55%,#00695c);border:3px solid #ccff90;font-weight:900;color:#00240f;font-size:13px}
+.spinBtn:disabled{opacity:.5}
+.balLine{margin-top:4px;font-weight:900}.balLine span{color:#69f0ae}
+.extraRow{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.extraRow button{border-radius:8px;border:1px solid #00c853;background:#0a3524;color:#fff;font-weight:900;padding:8px 12px;font-size:12px}
+.extraRow button.active{background:#00e676;color:#00240f}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:999;align-items:center;justify-content:center;padding:14px}
+.modal.show{display:flex}
+.box{background:#06281a;border:2px solid #00e676;border-radius:14px;padding:18px;width:100%;max-width:370px;max-height:90vh;overflow-y:auto}
+.choice{display:block;width:100%;margin:8px 0;padding:14px;border:none;border-radius:10px;background:linear-gradient(#00c853,#00695c);color:#fff;font-weight:900;font-size:16px}
+.payRow{display:flex;justify-content:flex-start;padding:6px 4px;border-bottom:1px solid #14532d;font-size:13px}
+#betPopup{display:none;position:absolute;bottom:190px;left:50%;transform:translateX(-50%);width:250px;background:#06281a;border:1.5px solid #00e676;border-radius:10px;padding:8px;z-index:99}
+#betList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+#betList button{background:#0a3524;color:#fff;border:1px solid #14532d;border-radius:6px;padding:8px 0;font-weight:700}
+</style></head><body>
+<div class="header"><button class="lobbyBtn" onclick="closeGame()">◀ Lobby</button></div>
+<div class="title">💚 GEM RUSH 💚</div>
+<div class="sub">5x3 • 243 WAYS • RTP 96%</div>
+<div class="stats">SPIN: <span id="statSpin">0</span> | TOTAL BET: <span id="statBet">0</span> | TOTAL WIN: <span id="statWin">0.00</span></div>
+<div class="wrap"><div class="board" id="board"></div><div id="msg">Good luck!</div></div>
+<div style="height:210px"></div>
+<div class="bottom">
+<div class="winLine">WIN <span>₱ <b id="winBar">0.00</b></span> <span id="freeLabel" style="color:#a7ffeb;font-size:12px"></span></div>
+<div class="controls">
+<button class="ctrl" onclick="togglePay()"><span class="ico">⚙️</span>Paytable</button>
+<button class="ctrl" onclick="toggleBetPopup()"><span class="ico">🪙</span>Bet ₱ <span id="bet2">1</span></button>
+<button class="spinBtn" id="spinBtn" onclick="spin()">↻<br>SPIN</button>
+<button class="ctrl" id="autoBtn" onclick="toggleAuto()"><span class="ico">🔁</span><span id="autoLabel">Auto</span></button>
+<button class="ctrl" id="turboBtn" onclick="toggleTurbo()"><span class="ico">⚡</span>Turbo</button>
+</div>
+<div class="extraRow">
+<button id="extraBtn" onclick="toggleExtra()">EXTRA BET 1.5x<br><small>Doble scatter tsansa</small></button>
+<button onclick="buyBonus()">BUY BONUS 50x<br><small>Diretso free spins</small></button>
+</div>
+<div class="balLine">Balance <span>₱ <span id="bal2">1,000.00</span></span></div>
+<div id="betPopup"><div style="color:#69f0ae;font-weight:900;margin-bottom:8px">SELECT BET</div><div id="betList"></div></div>
+</div>
+
+<div class="modal" id="choiceModal"><div class="box">
+<h2 style="color:#69f0ae;margin:4px">🎉 FREE SPINS!</h2>
+<p>Piliin mo ang gusto mo.<br>Mas konti ang spins, mas malaki ang multiplier.</p>
+<button class="choice" onclick="chooseFree(18,2)">18 FREE SPINS &nbsp; x2</button>
+<button class="choice" onclick="chooseFree(13,3)">13 FREE SPINS &nbsp; x3</button>
+<button class="choice" onclick="chooseFree(8,6)">8 FREE SPINS &nbsp; x6</button>
+<button class="choice" onclick="chooseFree(5,9)">5 FREE SPINS &nbsp; x9</button>
+<button class="choice" onclick="chooseFree(3,18)">3 FREE SPINS &nbsp; x18</button>
+</div></div>
+
+<div class="modal" id="payModal"><div class="box" style="text-align:left">
+<h2 style="color:#69f0ae;text-align:center">Paytable</h2>
+<p style="font-size:12px">243 ways. Panalo pag magkakasunod mula kaliwa ang parehong gem. Payout ay x bet, times sa dami ng ways.</p>
+<div id="payRows"></div>
+<p style="font-size:12px">WILD pamalit sa lahat maliban sa SCATTER. Sa reels 2-5 lang ang WILD, wala sa unang reel.<br>
+SCATTER sa lahat ng 5 reels = FREE SPINS, pipili ka ng spins at multiplier.<br>
+Retrigger sa free spins: +5 spins at taas multiplier hanggang 4x ng pinili mo.<br>
+EXTRA BET: 1.5x taya, doble scatter tsansa, payout base pa rin sa original bet.<br>
+BUY BONUS: 50x ng bet.</p>
+<button class="choice" onclick="togglePay()">CLOSE</button>
+</div></div>
+
+<script>
+// Bantay: guest ay hindi makakalaro, balik sa lobby para mag-sign in
+if(!localStorage.getItem('pisoplay_session')){location.href='PisoPlay.html';}
+</script>
+<script>
+// ===== PISOPLAY PLATFORM BALANCER (mahina, walang reset) =====
+// Iisang kwenta sa lahat ng laro: total bet units at total win units.
+// Units ang kwenta, hindi piso: 1 spin = 1 unit kahit anong laki ng taya.
+// Hindi nagre-reset kahit mag-cashout, mag-cashin, o kinabukasan na.
+function ppBalBet(){return parseFloat(localStorage.getItem('pisoplay_balBetUnits'))||0;}
+function ppBalWin(){return parseFloat(localStorage.getItem('pisoplay_balWinUnits'))||0;}
+function ppAddBet(u,peso){try{localStorage.setItem('pisoplay_balBetUnits',ppBalBet()+u);
+ let tl=parseFloat(localStorage.getItem('pisoplay_turnoverLeft'))||0;
+ if(tl>0&&peso>0)localStorage.setItem('pisoplay_turnoverLeft',Math.max(0,Math.round((tl-peso)*100)/100));
+ let nick=localStorage.getItem('pisoplay_session')||'';
+ if(nick&&peso>0){let d=new Date();
+  let key='pisoplay_betDay_'+nick+'_'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  let t=parseFloat(localStorage.getItem(key))||0;
+  localStorage.setItem(key,Math.round((t+peso)*100)/100);}
+}catch(e){}}
+function ppAddWin(u){try{localStorage.setItem('pisoplay_balWinUnits',ppBalWin()+u);}catch(e){}}
+function ppScatterFactor(){
+ var tb=ppBalBet(); if(tb<=0)return 1;
+ var rtp=ppBalWin()/tb;
+ var confidence=tb/(tb+300);
+ var f=1+(0.96-rtp)*confidence;
+ if(f>1.25)f=1.25;   // pinakamataas: scatter 1 sa 40
+ if(f<0.8333)f=0.8333; // pinakamababa: scatter 1 sa 60
+ return f;
+}
+</script>
+<script>
+let bal=(function(){let b=parseFloat(localStorage.getItem('pisoplay_balance'));return isNaN(b)?1000:b;})();
+let bets=[0.25,0.5,1,2,3,5,7,10,20,30,40,50,100,200,300,500,1000],betIndex=2,bet=bets[betIndex];
+let board=[],isSpinning=false,autoOn=false,autoTimer=null,turboOn=false,extraOn=false;
+let totalSpins=0,totalBetAll=0,totalWinAll=0;
+let dropAnim=false;
+let freeLeft=0,freeMult=1,freeStartMult=1,freeCap=1,choicePending=false;
+let loyalty=parseInt(localStorage.getItem('pisoplay_loyaltyFreeSpins'))||0;
+let loyaltyPool=parseFloat(localStorage.getItem('pisoplay_loyaltyPool'))||0;
+let loyaltyNow=false,savedBetIndex=null,savedExtra=null;
+function saveLoyalty(){localStorage.setItem('pisoplay_loyaltyFreeSpins',loyalty);localStorage.setItem('pisoplay_loyaltyPool',Math.round(loyaltyPool*100)/100);}
+// RTP balancer, naka-save sa phone
+// Platform balancer na ang gamit, wala nang sariling balancer ang Gem Rush
+const SYMS=[
+ {n:'DIAMOND',c:'linear-gradient(#ffffff,#80deea)',w:3,pay:[1.2,3,9]},
+ {n:'RUBY',c:'linear-gradient(#ff8a80,#c62828)',w:4,pay:[0.6,1.8,4.8]},
+ {n:'EMERALD',c:'linear-gradient(#69f0ae,#00897b)',w:5,pay:[0.36,1.2,3]},
+ {n:'SAPPHIRE',c:'linear-gradient(#82b1ff,#1565c0)',w:6,pay:[0.3,0.9,2.4]},
+ {n:'AMETHYST',c:'linear-gradient(#ea80fc,#6a1b9a)',w:7,pay:[0.24,0.6,1.8]},
+ {n:'TOPAZ',c:'linear-gradient(#ffff8d,#f9a825)',w:8,pay:[0.18,0.48,1.2]},
+ {n:'GARNET',c:'linear-gradient(#ffcc80,#e65100)',w:10,pay:[0.12,0.3,0.72]},
+ {n:'QUARTZ',c:'linear-gradient(#f8bbd0,#ad1457)',w:11,pay:[0.09,0.24,0.6]},
+ {n:'WILD',c:'',w:1,pay:[0,0,0]}
+];
+const WILD=8,SCATTER=9;
+function fmt(n){return (Math.round(n*100)/100).toFixed(2)}
+function sleep(ms){return new Promise(r=>setTimeout(r,turboOn?ms/3:ms))}
+function saveBalance(){try{localStorage.setItem('pisoplay_balance',bal);}catch(e){}
+ 
+ document.getElementById('bal2').innerText=fmt(bal);}
+function saveBalancer(){}
+function scatterChance(){
+ let base=(1/50)*ppScatterFactor(); // 1 sa 40 hanggang 1 sa 60
+ if(extraOn&&freeLeft<=0)base*=2;
+ return base;
+}
+function phoneBack(){
+ if(document.getElementById('payModal').classList.contains('show')){togglePay();return 3;}
+ if(choicePending){alert('Piliin mo muna ang free spins mo!');return 3;}
+ if(freeLeft>0){alert('May free spins ka pa! Tapusin muna bago lumabas.');return 3;}
+ if(autoOn){alert('Naka-AUTO ka pa! I-stop muna ang AUTO bago lumabas.');return 3;}
+ if(isSpinning){alert('Hintayin munang matapos ang spin');return 3;}
+ saveBalance();location.href='PisoPlay.html';return 2;
+}
+function closeGame(){phoneBack();}
+function pickSym(reel){
+ let limit=(reel===0)?8:SYMS.length; // walang WILD sa unang reel
+ let total=0;for(let i=0;i<limit;i++)total+=SYMS[i].w;
+ let r=Math.random()*total;
+ for(let i=0;i<limit;i++){r-=SYMS[i].w;if(r<=0)return i;}
+ return 7;
+}
+function genBoard(trigger){
+ board=[];
+ for(let reel=0;reel<5;reel++){let col=[];for(let row=0;row<3;row++)col.push(pickSym(reel));board.push(col);}
+ if(trigger){
+  for(let reel=0;reel<5;reel++){board[reel][Math.floor(Math.random()*3)]=SCATTER;}
+ }else{
+  // pang-display na scatter, pero hindi aabot ng 5 reels
+  let reelsWith=[];
+  for(let reel=0;reel<5;reel++){if(Math.random()<0.12){board[reel][Math.floor(Math.random()*3)]=SCATTER;reelsWith.push(reel);}}
+  if(reelsWith.length>=5){let r=reelsWith[0];for(let row=0;row<3;row++)if(board[r][row]===SCATTER)board[r][row]=pickSym(r);}
+ }
+}
+function cellHTML(s){
+ if(s===SCATTER)return '<div class="scatter">⭐<span>SCATTER</span></div>';
+ if(s===WILD)return '<div class="wild"><span style="font-size:26px">🃏</span>WILD</div>';
+ return '<div class="gem" style="background:'+SYMS[s].c+'"></div><div class="gname">'+SYMS[s].n+'</div>';
+}
+function render(winCells){
+ let be=document.getElementById('board');be.innerHTML='';
+ for(let reel=0;reel<5;reel++){
+  let col=document.createElement('div');col.className='col';
+  for(let row=0;row<3;row++){
+   let cell=document.createElement('div');
+   cell.className='cell'+(winCells&&winCells.has(reel*3+row)?' win':'');
+   if(dropAnim){
+    cell.style.animation='none';
+    void cell.offsetWidth;
+    cell.style.animation='dropIn .55s ease-out both';
+    cell.style.animationDelay=(reel*(turboOn?45:140))+'ms';
+   }
+   cell.innerHTML=cellHTML(board[reel][row]);
+   col.appendChild(cell);
+  }
+  be.appendChild(col);
+ }
+ updateUI();
+}
+function evaluate(){
+ let total=0,cells=new Set(),best=null;
+ for(let sym=0;sym<8;sym++){
+  let counts=[];
+  for(let reel=0;reel<5;reel++){
+   let c=0;for(let row=0;row<3;row++)if(board[reel][row]===sym||board[reel][row]===WILD)c++;
+   counts.push(c);
+  }
+  let len=0;for(let reel=0;reel<5;reel++){if(counts[reel]>0)len++;else break;}
+  if(len>=3){
+   let ways=1;for(let i=0;i<len;i++)ways*=counts[i];
+   let w=Math.round(bet*SYMS[sym].pay[len-3]*ways*100)/100;
+   total=Math.round((total+w)*100)/100;
+   if(!best||w>best.win)best={sym:sym,win:w,len:len};
+   for(let reel=0;reel<len;reel++)for(let row=0;row<3;row++)
+    if(board[reel][row]===sym||board[reel][row]===WILD)cells.add(reel*3+row);
+  }
+ }
+ return{win:total,cells:cells,best:best};
+}
+function updateUI(){
+ saveBalance();
+ document.getElementById('bet2').innerText=bet;
+ document.getElementById('statSpin').innerText=totalSpins;
+ document.getElementById('statBet').innerText=fmt(totalBetAll);
+ document.getElementById('statWin').innerText=fmt(totalWinAll);
+ let fl=document.getElementById('freeLabel');
+ if(loyalty<=0&&!loyaltyNow&&savedBetIndex!==null&&freeLeft<=0){betIndex=savedBetIndex;bet=bets[betIndex];extraOn=savedExtra;document.getElementById('extraBtn').classList.toggle('active',extraOn);savedBetIndex=null;}
+ fl.innerText=freeLeft>0?('FREE: '+freeLeft+' • x'+freeMult):(loyalty>0?('🎁 LOYALTY: '+loyalty+' • bet ₱1'):'');
+ document.getElementById('spinBtn').innerHTML=freeLeft>0?'↻<br>FREE':(loyalty>0?'🎁<br>LOYALTY':'↻<br>SPIN');
+ document.getElementById('spinBtn').disabled=isSpinning||autoOn||choicePending;
+}
+async function spin(){
+ if(isSpinning||choicePending)return;
+ loyaltyNow=(freeLeft<=0&&loyalty>0);
+ if(loyaltyNow){if(savedBetIndex===null){savedBetIndex=betIndex;savedExtra=extraOn;}betIndex=2;bet=1;extraOn=false;loyalty--;saveLoyalty();}
+ let isFree=freeLeft>0||loyaltyNow;
+ let cost=isFree?0:(extraOn?Math.round(bet*1.5*100)/100:bet);
+ if(!isFree&&bal<cost){document.getElementById('msg').innerText='⚠️ Kulang ang balance mo!';if(autoOn)toggleAuto();return;}
+ isSpinning=true;
+ if(!isFree){bal=Math.round((bal-cost)*100)/100;totalBetAll+=cost;ppAddBet(cost/bet,cost);}
+ totalSpins++;
+ document.getElementById('msg').innerText=loyaltyNow?'🎁 Loyalty free spin! bet ₱1':(isFree?('Free spin! x'+freeMult):'Umiikot...');
+ document.getElementById('winBar').innerText='0.00';
+ updateUI();
+ let trigger=Math.random()<scatterChance();
+ genBoard(trigger);
+ dropAnim=true;render(null);dropAnim=false; // bagsak kaliwa pa-kanan
+ await sleep(1250);
+ let res=evaluate();
+ let win=res.win;
+ if(freeLeft>0)win=Math.round(win*freeMult*100)/100;
+ if(loyaltyNow){win=Math.min(win,Math.max(0,loyaltyPool));loyaltyPool=Math.round((loyaltyPool-win)*100)/100;saveLoyalty();}
+ if(win>0){
+  render(res.cells);
+  document.getElementById('msg').innerText='🎉 '+SYMS[res.best.sym].n+' x'+res.best.len+'! Panalo '+fmt(win);
+  await sleep(800);
+ }
+ if(win>0){bal=Math.round((bal+win)*100)/100;totalWinAll=Math.round((totalWinAll+win)*100)/100;ppAddWin(win/bet);}
+ document.getElementById('winBar').innerText=fmt(win);
+ isSpinning=false;
+ if(loyaltyNow){
+  loyaltyNow=false;updateUI();
+  if(trigger){choicePending=true;updateUI();document.getElementById('choiceModal').classList.add('show');}
+ }else if(isFree){
+  freeLeft--;
+  if(trigger){
+   freeLeft+=5;
+   freeMult=Math.min(freeCap,freeMult+freeStartMult);
+   document.getElementById('msg').innerText='🎉 RETRIGGER! +5 free spins, multiplier x'+freeMult;
+   updateUI();await sleep(1000);
+  }
+  updateUI();
+  if(freeLeft>0){await sleep(500);spin();}
+  else document.getElementById('msg').innerText='Tapos na ang free spins!';
+ }else{
+  updateUI();
+  if(trigger){
+   choicePending=true;updateUI();
+   document.getElementById('choiceModal').classList.add('show');
+  }
+ }
+}
+function chooseFree(spins,mult){
+ document.getElementById('choiceModal').classList.remove('show');
+ choicePending=false;
+ freeLeft=spins;freeMult=mult;freeStartMult=mult;freeCap=mult*4;
+ document.getElementById('msg').innerText='Free spins! '+spins+' spins, x'+mult;
+ updateUI();
+ setTimeout(spin,600);
+}
+function buyBonus(){
+ if(isSpinning||autoOn||choicePending||freeLeft>0||loyalty>0)return;
+ let price=Math.round(bet*50*100)/100;
+ if(bal<price){document.getElementById('msg').innerText='⚠️ Kulang ang balance, '+fmt(price)+' ang buy bonus.';return;}
+ bal=Math.round((bal-price)*100)/100;
+ totalBetAll+=price;ppAddBet(price/bet,price);
+ choicePending=true;updateUI();
+ document.getElementById('choiceModal').classList.add('show');
+}
+function toggleExtra(){
+ if(isSpinning||freeLeft>0||loyalty>0)return;
+ extraOn=!extraOn;
+ document.getElementById('extraBtn').classList.toggle('active',extraOn);
+}
+function toggleTurbo(){turboOn=!turboOn;document.getElementById('turboBtn').classList.toggle('active',turboOn);}
+function toggleAuto(){
+ autoOn=!autoOn;
+ document.getElementById('autoLabel').textContent=autoOn?'Stop':'Auto';
+ document.getElementById('autoBtn').classList.toggle('active',autoOn);
+ if(autoOn){
+  spin();
+  autoTimer=setInterval(()=>{if(autoOn&&!isSpinning&&!choicePending&&freeLeft<=0)spin();},1500);
+ }else clearInterval(autoTimer);
+ updateUI();
+}
+function togglePay(){document.getElementById('payModal').classList.toggle('show');}
+function toggleBetPopup(){
+ if(isSpinning||autoOn||freeLeft>0||loyalty>0)return;
+ let p=document.getElementById('betPopup');
+ if(p.style.display==='block'){p.style.display='none';return;}
+ let h='';
+ [...bets].sort((a,b)=>b-a).forEach(b=>{
+  let i=bets.indexOf(b);
+  h+='<button onclick="selectBet('+i+')" style="'+(i===betIndex?'background:#00c853;color:#00240f':'')+'">'+b+'</button>';
+ });
+ document.getElementById('betList').innerHTML=h;
+ p.style.display='block';
+}
+function selectBet(i){
+ betIndex=i;bet=bets[betIndex];
+ document.getElementById('betPopup').style.display='none';
+ updateUI();
+}
+// paytable rows
+document.getElementById('payRows').innerHTML=SYMS.slice(0,8).map(s=>
+ '<div class="payRow"><b>'+s.n+'</b><span>x3 '+s.pay[0]+' &nbsp; x4 '+s.pay[1]+' &nbsp; x5 '+s.pay[2]+'</span></div>').join('');
+genBoard(false);render(null);updateUI();
+</script><script>
+document.addEventListener('DOMContentLoaded',function(){
+ let b=document.createElement('div');
+ b.innerText='GR loyalty v3';
+ b.style.cssText='position:fixed;bottom:4px;right:6px;font-size:10px;color:#888;z-index:9999;pointer-events:none';
+ document.body.appendChild(b);
+});
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>

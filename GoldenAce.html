@@ -1,0 +1,301 @@
+<!-- GoldenAce GA loyalty v2 - back button only -->
+<!DOCTYPE html>
+<html>
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOLDEN ACE</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent!important;-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important;outline:none!important}
+body{margin:0;background:#0f0a24;color:#fff;font-family:Arial;text-align:center;overflow-x:hidden}
+.top{padding:8px 12px;background:#221244;display:flex;justify-content:space-between;align-items:flex-start}
+.top-hidden{visibility:visible;flex:1;text-align:left}
+.title-top{font-size:36px;font-weight:900;color:#ffd700;text-shadow:0 0 20px #ffd700,0 0 10px #ffaa00;line-height:1.05}
+.title{font-size:24px;font-weight:900;color:#ffd700;text-shadow:0 0 10px #ffd700}
+.goldenAce{font-family:'Cinzel','Playfair Display','Times New Roman',serif;font-weight:900;font-size:26px;letter-spacing:3px;text-transform:uppercase;text-align:center;background:linear-gradient(to bottom,#fff8c0 0%,#ffd700 30%,#b8860b 60%,#ffea00 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0px 2px 4px rgba(0,0,0,0.6);padding:4px 0}
+.sub{font-size:12px;color:#00e5ff;margin-top:4px}
+.stats{font-size:11px;color:#aaa;margin-top:4px}.stats span{color:#ffd700;font-weight:900}
+@keyframes buyDiamondShine{0%{filter:drop-shadow(0 0 8px rgba(0,229,255,.6)) brightness(1)}8%{filter:drop-shadow(0 0 4px rgba(255,255,255,.35)) brightness(1.15)}16.6%{filter:drop-shadow(0 0 8px rgba(0,229,255,.6)) brightness(1)}100%{filter:drop-shadow(0 0 8px rgba(0,229,255,.6)) brightness(1)}}
+@keyframes buyTextGrow{0%{font-size:16px}10%{font-size:18px}20%{font-size:16px}100%{font-size:16px}}
+.buy-spin-btn{width:64px;height:64px;min-width:64px;background:none;border:none;padding:0;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;overflow:visible}
+.buy-spin-diamond{font-size:60px;line-height:1;display:block;animation:buyDiamondShine 1.5s infinite}
+.buy-spin-inner{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;text-align:center;pointer-events:none;white-space:nowrap}
+.buy-spin-inner .buy-txt{font-size:16px;font-family:'Arial Black',Arial,sans-serif;font-weight:900;font-style:italic;letter-spacing:.5px;line-height:.95;color:#FFE600;transform:skewX(-12deg);text-shadow:-1.5px 0 0 #7A2500,1.5px 0 0 #7A2500,0 -1.5px 0 #7A2500,0 1.5px 0 #7A2500,0 2px 0 #7A2500,0 3px 2px rgba(0,0,0,.6);animation:buyTextGrow 1.5s infinite}
+.info{display:flex;justify-content:center;align-items:center;min-height:36px;padding:4px 0 2px}
+.game-wrap{width:100%;max-width:420px;margin:6px auto 0;padding:0 8px;position:relative;z-index:1}
+.machine-top{background:linear-gradient(#5a2e00,#2a1500);border-radius:12px 12px 0 0;padding:0;box-shadow:0 -2px 10px rgba(0,0,0,.5);overflow:hidden}
+.mult-row{display:flex;align-items:stretch;gap:6px;padding:6px 0 0}
+.mult-gold{flex:1;background:linear-gradient(#fff3a6,#f5b301 35%,#b87a00 70%,#f5b301);border-radius:18px;padding:4px;display:flex;align-items:stretch;box-shadow:inset 0 2px 0 rgba(255,255,255,.9);overflow:hidden;position:relative}
+.mult-pill{flex:1;padding:6px 0;font-weight:900;font-size:16px;color:#3a2400;opacity:.55;position:relative;z-index:1;border-right:1px solid rgba(120,70,0,.35)}
+.mult-pill:last-of-type{border-right:none}
+.mult-pill.active{opacity:1;transform:scale(1.12);background:linear-gradient(#fff,#ffe27a);color:#000;box-shadow:0 0 14px #fff;border-radius:10px;z-index:2}
+.mult-x10{min-width:58px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#ffd700;background:linear-gradient(#4a0000,#8b0000);border:2px solid #ffd700;border-radius:14px;opacity:.6}
+.mult-x10.active{opacity:1;transform:scale(1.15);background:linear-gradient(#ff2d55,#ff7a00);color:#fff;border-color:#fff;box-shadow:0 0 16px #ff2d55}
+.reel-caps{display:flex;gap:6px;margin-top:6px}.reel-cap{flex:1;height:20px;background:linear-gradient(#e8e8e8,#9a9a9a,#d9d9d9);border-radius:6px 6px 0 0;border:1px solid #666;border-bottom:none;position:relative}
+.board{width:100%;margin:0 0 10px;display:flex;gap:6px;overflow:visible;position:relative;z-index:1}
+.col{flex:1;height:306px;position:relative;overflow:hidden;background:#1a1440;border-radius:0 0 10px 10px}.col.win-mode{overflow:visible}
+#msg,#voiceText{display:none!important;height:0;padding:0;margin:0;overflow:hidden}
+.bottom-bar{position:fixed;left:0;right:0;bottom:0;width:100%;max-width:420px;margin:0 auto;background:linear-gradient(#1a2a1a,#0a1a0a);border-top:2px solid #ffd700;padding:6px 10px 10px;z-index:100}
+.win-line{font-weight:900;font-size:18px}.win-line span{color:#ffd700;margin-left:6px}.win-line b{color:#ffd700}
+.controls{display:flex;align-items:center;justify-content:space-between;margin-top:2px}
+.ctrl{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;color:#fff;width:52px;padding:4px 0;font-size:11px;font-weight:700}
+.ctrl .ico{width:38px;height:38px;border-radius:50%;background:#2a2a2a;border:1px solid #555;display:flex;align-items:center;justify-content:center;font-size:20px}
+.ctrl.active .ico{background:#ffd700;color:#000;box-shadow:0 0 10px #ffd700}
+.spin-circle{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff3a6,#f5b301 55%,#8b5a00);border:3px solid #fff3a6;box-shadow:0 4px 10px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:#5a2e00;font-size:11px;line-height:1;cursor:pointer}
+.spin-circle:disabled{opacity:.5}.spin-circle .spin-ico{font-size:26px}
+.balance-line{margin-top:4px;font-size:15px;font-weight:900}.balance-line .lv{background:#333;padding:2px 8px;border-radius:6px;font-size:11px;margin-right:8px}.balance-line span{color:#ffd700}
+.bet-row{display:flex;justify-content:center;align-items:center;gap:8px;position:relative}
+.bet-row button.small{width:55px;background:#fff;font-size:22px;padding:8px;border:none;border-radius:10px}
+#betPopup{display:none;position:absolute;bottom:105px;left:50%;transform:translateX(-50%);width:240px;background:#1a1a00;border:1.5px solid #ffd700;border-radius:8px;padding:8px;z-index:99}
+#betList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0px;border:1px solid #555}
+#betList button{background:#1a1a00;color:#fff;font-size:14px;padding:7px 0;width:100%;border:1px solid #333;border-radius:0}
+#payModal{display:none;width:100%;max-width:420px;margin:0 auto;background:#000;padding:0 0 20px;text-align:left}
+#payModal.show{display:block!important}
+.pay-topbar{background:#1a1a1a;padding:8px 12px;text-align:center;font-size:12px;color:#C9A227}
+.pay-title{text-align:center;color:#E8C65A;font-size:26px;font-weight:900;font-style:italic;margin:10px 0 8px}
+.pay-note{padding:0 14px 10px;font-size:12px;color:#fff;line-height:1.5}
+.pay-wild-box{margin:0 12px 12px;border:1.5px solid #FF2D2D;padding:10px}
+.pay-wild-cards{display:flex;justify-content:center;gap:14px}.pay-wild-card{width:74px;text-align:center}.pay-wild-card .mini-card{width:74px;height:86px;margin:0 auto}
+.pay-wild-label{font-size:11px;color:#fff;margin-top:6px;line-height:1.2}.pay-wild-note{font-size:12px;color:#fff;margin-top:10px;line-height:1.4}
+.pay-row{margin:0 12px 10px;border:1.5px solid #fff;display:flex;align-items:center;padding:4px}
+.pay-cards{display:flex;gap:4px}.pay-mini{width:58px;height:74px;flex-shrink:0}
+.pay-vals{flex:1;padding-left:14px;font-size:13px;color:#E8C65A;line-height:1.6;font-weight:700}
+.pay-extra{margin:12px 14px 0;font-size:11px;color:#00e5ff;text-align:center;line-height:1.6}.pay-extra-gold{color:#FFD700}
+.pay-close-btn{width:calc(100% - 28px);margin:14px 14px 0;background:#FFD700;color:#000;font-weight:900;font-size:16px;padding:12px;border:none;border-radius:10px}
+#buyModal{display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:9999;align-items:center;justify-content:center;padding:14px}
+#buyModal.show{display:flex!important}
+.buy-box{width:100%;max-width:360px;background:#1a1a1a;border:2px solid #c9a227;border-radius:8px;overflow:hidden}
+.buy-head{background:#0a0a0a;padding:10px 12px;position:relative;text-align:center;border-bottom:1px solid #444}
+.buy-head h3{margin:0;color:#e8c65a;font-size:24px;font-weight:900}
+.buy-close{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:#e8c65a;font-size:26px;font-weight:900;padding:2px 6px}
+.buy-note{background:linear-gradient(#6b5210,#3a2c00);padding:8px 14px;color:#ffd700;font-size:14px;line-height:1.3;text-align:center}
+.buy-icon{text-align:center;padding:14px 0 6px}.buy-icon-box{width:72px;height:72px;margin:0 auto;background:linear-gradient(#ff2d00,#8b0000);border:3px solid #ffd700;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:38px}
+.buy-rows{padding:10px 18px 6px}.buy-row{display:flex;align-items:center;margin-bottom:10px}.buy-row .buy-label{width:92px;text-align:right;color:#fff;font-size:18px;padding-right:10px}
+.buy-ctrl{flex:1;display:flex;align-items:stretch;background:#000;border-radius:4px;overflow:hidden}
+.buy-ctrl button{width:42px;background:linear-gradient(#5a5a5a,#2a2a2a);border:none;color:#ffd700;font-size:26px;font-weight:900;padding:6px 0}
+.buy-ctrl .buy-val{flex:1;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;background:#111}
+.buy-plain{flex:1;background:#111;color:#fff;font-size:20px;padding:7px 0;text-align:center;border-radius:4px}
+.buy-play-wrap{text-align:center;padding:8px 0 16px}.buy-play{background:linear-gradient(#7ee787,#1a9e2e);border:2px solid #b6ffbf;color:#fff;font-size:22px;padding:8px 26px;border-radius:6px}
+.card-abs{position:absolute;left:0;width:100%;height:72px;background:#d9d9d9;border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #aaa;overflow:hidden;transition:top .45s cubic-bezier(.25,1,.4,1),opacity .25s ease,transform .25s ease}
+.card-abs.scatter-slot{background:transparent;box-shadow:none;border-radius:0;overflow:visible}
+.card-abs.win{transform:scale(1.20);z-index:10;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.card-abs.scatter-slot.win{box-shadow:0 0 18px #ffd700,0 0 10px #fff}
+.card-abs.clearing{opacity:0;transform:scale(.2)}
+.card-abs.golden-glow{box-shadow:0 0 14px #ffd700,0 0 8px #fff3a6!important}
+.suit-card{width:100%;height:100%;background:#d9d9d9;border:2px solid #bbb;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.suit-card.red{color:#e11d48}.suit-card.black{color:#111}
+.suit-card.golden-bg{background:linear-gradient(#fff8b0,#ffd700 40%,#f5b301 70%,#ffec8b)!important;border:2px solid #fff3a6!important}
+.wild-box{width:100%;height:100%;background:radial-gradient(circle,#ff1493,#8b008b);display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #ffd700;border-radius:8px}
+.wild-box .star{font-size:18px}.wild-box .txt{font-size:12px;font-weight:900;color:#ffd700;letter-spacing:1px}
+.scatter-coin{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff8b0,#ffd700 45%,#b87a00 75%,#8b5a00);border:3px solid #fff3a6;box-shadow:0 3px 0 #7a5200,0 0 14px rgba(255,215,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.scatter-coin .coin-star{font-size:24px}.scatter-coin .coin-txt{font-size:7px;font-weight:900;color:#5a2e00;letter-spacing:1px}
+.ace-card{width:100%;height:100%;background:#d9d9d9;border:2px solid #bbb;border-radius:8px;position:relative;display:flex;align-items:center;justify-content:center}
+.ace-card.golden-bg{background:linear-gradient(#fff8b0,#ffd700 40%,#f5b301 70%,#ffec8b)!important;border:2px solid #fff3a6!important}
+.ace-card .corner-a{position:absolute;top:4px;left:6px;font-size:15px;font-weight:900;font-family:Georgia,serif}
+.ace-card .spade-wrap{position:relative;text-align:center;line-height:1}.ace-card .big-spade{font-size:54px}
+.ace-card .ace-word{position:absolute;top:58%;left:50%;transform:translate(-50%,-50%);font-size:14px;font-weight:900;color:#fff;text-shadow:0 0 3px #ffd700,0 1px 0 #000;background:rgba(0,0,0,.35);padding:2px 4px;border-radius:4px;white-space:nowrap}
+.face-card{width:100%;height:100%;border-radius:8px;position:relative;display:flex;align-items:center;justify-content:center}
+.face-card.golden-bg{background:linear-gradient(#fff8b0,#ffd700 40%,#f5b301 70%,#ffec8b)!important;border:2px solid #fff3a6!important}
+.face-card .corner-f{position:absolute;top:4px;left:6px;font-size:15px;font-weight:900;font-family:Georgia,serif}
+.face-card .face-wrap{text-align:center;line-height:1}.face-card .face-emoji{font-size:38px;display:block}.face-card .face-name{font-size:9px;font-weight:900;letter-spacing:1px;margin-top:2px;font-family:Georgia,serif}
+.face-card.jack{background:#d9d9d9;border:2px solid #3b82f6}.face-card.jack .corner-f{color:#1e40af}.face-card.jack .face-name{color:#1e40af}
+.face-card.queen{background:#d9d9d9;border:2px solid #ec4899}.face-card.queen .corner-f{color:#b91c1c}.face-card.queen .face-name{color:#b91c1c}
+.face-card.king{background:#d9d9d9;border:2px solid #d97706}.face-card.king .corner-f{color:#92400e}.face-card.king .face-name{color:#92400e}
+.pay-mini .face-card,.pay-mini .ace-card,.pay-mini .suit-card,.pay-mini .wild-box,.pay-mini .scatter-coin{border-radius:4px}
+.pay-mini .face-emoji{font-size:26px}.pay-mini .big-spade{font-size:34px}.pay-mini .big-suit{font-size:32px}.pay-mini .small-suit{font-size:7px}
+.pay-mini .ace-word{font-size:8px;padding:1px 2px}.pay-mini .corner-a,.pay-mini .corner-f{font-size:10px;top:3px;left:4px}.pay-mini .face-name{font-size:6px}
+.pay-mini .scatter-coin{width:48px;height:48px}.pay-mini .scatter-coin .coin-star{font-size:18px}.pay-mini .wild-box .star{font-size:14px}.pay-mini .wild-box .txt{font-size:8px}
+.big-suit{font-size:42px;line-height:1}.small-suit{font-size:9px;font-weight:900;letter-spacing:1px;margin-top:2px}
+</style>
+</head>
+<body>
+<div style="display:flex;align-items:center;justify-content:flex-start;background:#0b1226;padding:4px 10px;border-bottom:2px solid #ffc107">
+<button onclick="closeGame()" style="background:#ffc107;color:#000;border:none;border-radius:8px;padding:6px 14px;font-weight:900;font-size:14px">◀ Lobby</button></div>
+<div id="mainGame">
+<div class="top"><div class="top-hidden"><div class="title-top">💎 GEM RUSH 💎</div><div class="sub">SKETCHWARE • 5x4 • 1,024 WAYS • SMOOTH</div><div class="stats">SPIN: <span id="statSpin">0</span> | TOTAL BET: <span id="statTotalBet">0</span> | TOTAL WIN: <span id="statTotalWin">0.00</span></div></div>
+<button class="buy-spin-btn" id="buySpinBtn" onclick="openBuyModal()"><span class="buy-spin-diamond">💎</span><span class="buy-spin-inner"><span class="buy-txt">BUY<br>SPIN</span></span></button></div>
+<div class="goldenAce">♠️ GOLDEN ACE ♠️</div><div id="stackInfo" style="font-size:12px;font-weight:900;color:#ffd700;margin-top:2px;">STACK: 0/15 • STACK BET: 0.00</div><span id="bal" style="display:none;">100.00</span><span id="bet" style="display:none;">1</span><span id="lastWin" style="display:none;">0.00</span></div>
+<div id="voiceText"></div>
+<div class="game-wrap"><div class="machine-top"><div class="mult-row"><div class="mult-gold"><span class="mult-pill" id="pill-x1">x1</span><span class="mult-pill" id="pill-x2">x2</span><span class="mult-pill" id="pill-x3">x3</span><span class="mult-pill" id="pill-x5">x5</span></div><span class="mult-x10" id="pill-x10">x10</span></div><div class="reel-caps"><div class="reel-cap"></div><div class="reel-cap"></div><div class="reel-cap"></div><div class="reel-cap"></div><div class="reel-cap"></div></div></div><div class="board" id="board"></div></div>
+<div id="msg">Good Luck!</div>
+<div class="bottom-bar" id="bottomBar"><div class="win-line">WIN <span>₱ <b id="winBar">0.00</b></span><span id="freeSpinLabel" style="display:none;color:#00e5ff;font-size:12px;margin-left:8px;"></span></div><div class="controls"><button class="ctrl" onclick="togglePayModal()"><span class="ico">⚙️</span>Paytable</button><button class="ctrl" id="coinBtn" onclick="toggleBetPopup()"><span class="ico">🪙</span>Bet ₱ <span id="bet2">1</span></button><button class="spin-circle" id="spinBtn" onclick="spin()"><span class="spin-ico">↻</span>SPIN</button><button class="ctrl" id="autoBtn" onclick="toggleAuto()"><span class="ico">🔁</span><span id="autoLabel">Auto</span></button><button class="ctrl" id="turboBtn" onclick="toggleTurbo()"><span class="ico">⚡</span>Turbo</button></div><div class="balance-line"><span class="lv">LV 0</span>Balance <span>₱ <span id="bal2">100.00</span></span></div><div id="betPopup"><div style="color:#ffd700;font-weight:900;margin-bottom:8px;">SELECT BET</div><div id="betList"></div><div class="bet-row" style="margin-top:8px;"><button class="small" id="betMinus" onclick="changeBet(-1)">-</button><button class="small" id="betPlus" onclick="changeBet(1)">+</button><button onclick="toggleBetPopup()" style="background:#ff2d55;color:#fff;font-size:14px;padding:8px;border:none;border-radius:8px;width:100%;">CLOSE</button></div></div></div></div>
+<div id="payModal"><div class="pay-topbar">💎 GEM RUSH 💎</div><div class="pay-title">Paytable</div><div class="pay-note">1. Payouts are shown as bet = 1.<br>2. Dynamic paytable - payouts reflect current bet level.</div>
+<div class="pay-wild-box"><div class="pay-wild-cards"><div class="pay-wild-card"><div class="mini-card"><div class="wild-box"><div class="star">🃏</div><div class="txt">WILD</div></div></div><div class="pay-wild-label">Golden WILD<br>Symbol</div></div><div class="pay-wild-card"><div class="mini-card"><div class="wild-box"><div class="star">🃏</div><div class="txt">WILD</div></div></div><div class="pay-wild-label">WILD<br>Symbol</div></div></div><div class="pay-wild-note">WILD substitutes for all symbols except SCATTER</div></div>
+<div class="pay-row"><div class="pay-cards"><div class="pay-mini"><div class="ace-card golden-bg"><div class="corner-a">A</div><div class="spade-wrap"><div class="big-spade">♠</div><div class="ace-word">ACE</div></div></div></div><div class="pay-mini"><div class="ace-card"><div class="corner-a">A</div><div class="spade-wrap"><div class="big-spade">♠</div><div class="ace-word">ACE</div></div></div></div></div><div class="pay-vals"><div>X 5 &nbsp;1.00</div><div>X 4 &nbsp;0.60</div><div>X 3 &nbsp;0.20</div></div></div>
+<div class="pay-row"><div class="pay-cards"><div class="pay-mini"><div class="face-card king golden-bg"><div class="corner-f">K</div><div class="face-wrap"><div class="face-emoji">🤴🏽</div><div class="face-name">KING</div></div></div></div><div class="pay-mini"><div class="face-card king"><div class="corner-f">K</div><div class="face-wrap"><div class="face-emoji">🤴🏽</div><div class="face-name">KING</div></div></div></div></div><div class="pay-vals"><div>X 5 &nbsp;0.80</div><div>X 4 &nbsp;0.48</div><div>X 3 &nbsp;0.16</div></div></div>
+<div class="pay-row"><div class="pay-cards"><div class="pay-mini"><div class="face-card queen golden-bg"><div class="corner-f">Q</div><div class="face-wrap"><div class="face-emoji">👸🏼</div><div class="face-name">QUEEN</div></div></div></div><div class="pay-mini"><div class="face-card queen"><div class="corner-f">Q</div><div class="face-wrap"><div class="face-emoji">👸🏼</div><div class="face-name">QUEEN</div></div></div></div></div><div class="pay-vals"><div>X 5 &nbsp;0.60</div><div>X 4 &nbsp;0.36</div><div>X 3 &nbsp;0.12</div></div></div>
+<div class="pay-row"><div class="pay-cards"><div class="pay-mini"><div class="face-card jack golden-bg"><div class="corner-f">J</div><div class="face-wrap"><div class="face-emoji">🤵🏻</div><div class="face-name">JACK</div></div></div></div><div class="pay-mini"><div class="face-card jack"><div class="corner-f">J</div><div class="face-wrap"><div class="face-emoji">🤵🏻</div><div class="face-name">JACK</div></div></div></div></div><div class="pay-vals"><div>X 5 &nbsp;0.40</div><div>X 4 &nbsp;0.24</div><div>X 3 &nbsp;0.08</div></div></div>
+<div class="pay-row"><div class="pay-cards"><div class="pay-mini"><div class="suit-card black golden-bg"><div class="big-suit">♠</div><div class="small-suit">SPADE</div></div></div><div class="pay-mini"><div class="suit-card black"><div class="big-suit">♠</div><div class="small-suit">SPADE</div></div></div></div><div class="pay-vals"><div>X 5 &nbsp;0.20</div><div>X 4 &nbsp;0.12</div><div>X 3 &nbsp;0.04</div></div></div>
+<div class="pay-row"><div class="pay-cards"><div class="pay-mini"><div class="suit-card red golden-bg"><div class="big-suit">♥</div><div class="small-suit">HEART</div></div></div><div class="pay-mini"><div class="suit-card red"><div class="big-suit">♥</div><div class="small-suit">HEART</div></div></div></div><div class="pay-vals"><div>X 5 &nbsp;0.20</div><div>X 4 &nbsp;0.12</div><div>X 3 &nbsp;0.04</div></div></div>
+<div class="pay-row"><div class="pay-cards"><div class="pay-mini"><div class="suit-card red golden-bg"><div class="big-suit">♦</div><div class="small-suit">DIAMOND</div></div></div><div class="pay-mini"><div class="suit-card red"><div class="big-suit">♦</div><div class="small-suit">DIAMOND</div></div></div></div><div class="pay-vals"><div>X 5 &nbsp;0.10</div><div>X 4 &nbsp;0.06</div><div>X 3 &nbsp;0.02</div></div></div>
+<div class="pay-row"><div class="pay-cards"><div class="pay-mini"><div class="suit-card black golden-bg"><div class="big-suit">♣</div><div class="small-suit">CLUB</div></div></div><div class="pay-mini"><div class="suit-card black"><div class="big-suit">♣</div><div class="small-suit">CLUB</div></div></div></div><div class="pay-vals"><div>X 5 &nbsp;0.10</div><div>X 4 &nbsp;0.06</div><div>X 3 &nbsp;0.02</div></div></div>
+<div class="pay-row"><div class="pay-cards"><div class="pay-mini"><div class="scatter-coin"><div class="coin-star">⭐</div><div class="coin-txt">SCATTER</div></div></div><div class="pay-mini"><div class="scatter-coin"><div class="coin-star">⭐</div><div class="coin-txt">SCATTER</div></div></div></div><div class="pay-vals"><div>X 5 &nbsp;3 SCATTER = 10 FREE</div><div>X 4 &nbsp;3 SCATTER = 10 FREE</div><div>X 3 &nbsp;3 SCATTER = 10 FREE</div></div></div>
+<div class="pay-extra">NORMAL SPIN<br>Cascade 1 = x1 | Cascade 2 = x2<br>Cascade 3 = x3 | Cascade 4+ = x5<br><br>FREE SPIN (BUY / SCATTER FREE)<br>Cascade 1 = x2 | Cascade 2 = x4<br>Cascade 3 = x6 | Cascade 4+ = x10<br><span class="pay-extra-gold">SCATTER: STACK 15 = EFFECT SPIN | 70% = 2 COINS | 30% = 3+ COINS = 10 FREE<br>GOLDEN: Reel 2-3 = 1x per 20 spins • Reel 4-5 = 1-2x per 20 spins • Win = Becomes WILD<br>JQKA: Max 2 per Reel • BUY SPIN = 45x Bet = 10 FREE SPINS</span></div>
+<button class="pay-close-btn" onclick="togglePayModal()">CLOSE ⬅ BACK TO GAME</button></div>
+<div id="buyModal" onclick="if(event.target===this) closeBuyModal()"><div class="buy-box"><div class="buy-head"><h3>Buy Bonus</h3><button class="buy-close" onclick="closeBuyModal()">✕</button></div><div class="buy-note">Click 'Buy & Play' to purchase and activate<br>the featured game automatically.</div><div class="buy-icon"><div class="buy-icon-box">🪙</div></div><div class="buy-rows"><div class="buy-row"><span class="buy-label">Bet</span><div class="buy-ctrl"><button onclick="changeBuyBet(-1)">−</button><span class="buy-val" id="buyBetVal">1</span><button onclick="changeBuyBet(1)">+</button></div></div><div class="buy-row"><span class="buy-label">Quantity</span><div class="buy-ctrl"><button onclick="changeBuyQty(-1)">−</button><span class="buy-val" id="buyQtyVal">1</span><button onclick="changeBuyQty(1)">+</button></div></div><div class="buy-row"><span class="buy-label">Price</span><div class="buy-plain" id="buyPriceVal">45</div></div><div class="buy-row"><span class="buy-label">Total Price</span><div class="buy-plain" id="buyTotalVal">45</div></div></div><div class="buy-play-wrap"><button class="buy-play" onclick="confirmBuyBonus()">Buy & Play</button></div></div></div>
+<script>
+// Bantay: guest ay hindi makakalaro, balik sa lobby para mag-sign in
+if(!localStorage.getItem('pisoplay_session')){location.href='PisoPlay.html';}
+function ppTurnover(peso){try{
+ let tl=parseFloat(localStorage.getItem('pisoplay_turnoverLeft'))||0;
+ if(tl>0&&peso>0)localStorage.setItem('pisoplay_turnoverLeft',Math.max(0,Math.round((tl-peso)*100)/100));
+}catch(e){}}
+function ppBetDay(peso){try{
+ let nick=localStorage.getItem('pisoplay_session')||''; if(!nick||peso<=0)return;
+ let d=new Date();
+ let key='pisoplay_betDay_'+nick+'_'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ let t=parseFloat(localStorage.getItem(key))||0;
+ localStorage.setItem(key,Math.round((t+peso)*100)/100);
+}catch(e){}}
+document.addEventListener('DOMContentLoaded',function(){
+ let b=document.createElement('div');
+ b.innerText='GA loyalty v2';
+ b.style.cssText='position:fixed;bottom:4px;right:6px;font-size:10px;color:#888;z-index:9999;pointer-events:none';
+ document.body.appendChild(b);
+});
+</script>
+<script>
+// ===== PISOPLAY PLATFORM BALANCER (mahina, walang reset) =====
+// Iisang kwenta sa lahat ng laro: total bet units at total win units.
+// Units ang kwenta, hindi piso: 1 spin = 1 unit kahit anong laki ng taya.
+// Hindi nagre-reset kahit mag-cashout, mag-cashin, o kinabukasan na.
+function ppBalBet(){return parseFloat(localStorage.getItem('pisoplay_balBetUnits'))||0;}
+function ppBalWin(){return parseFloat(localStorage.getItem('pisoplay_balWinUnits'))||0;}
+function ppAddBet(u){try{localStorage.setItem('pisoplay_balBetUnits',ppBalBet()+u);}catch(e){}}
+function ppAddWin(u){try{localStorage.setItem('pisoplay_balWinUnits',ppBalWin()+u);}catch(e){}}
+function ppScatterFactor(){
+ var tb=ppBalBet(); if(tb<=0)return 1;
+ var rtp=ppBalWin()/tb;
+ var confidence=tb/(tb+300);
+ var f=1+(0.96-rtp)*confidence;
+ if(f>1.25)f=1.25;   // pinakamataas: scatter 1 sa 40
+ if(f<0.8333)f=0.8333; // pinakamababa: scatter 1 sa 60
+ return f;
+}
+</script>
+<script>
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>e.preventDefault());
+function saveBalance(){try{localStorage.setItem('pisoplay_balance',bal);}catch(e){} let t=document.getElementById('ga_balTop');if(t)t.innerText=fmt(bal);}
+function phoneBack(){
+ let pm=document.getElementById('payModal');
+ if(pm&&pm.classList.contains('show')){togglePayModal();return 3;}
+ let bm=document.getElementById('buyModal');
+ if(bm&&bm.classList.contains('show')){closeBuyModal();return 3;}
+ if(typeof buySpinsLeft!=='undefined'&&buySpinsLeft>0){alert('May free spins ka pa! Tapusin muna bago lumabas.');return 3;}
+ if(typeof autoOn!=='undefined'&&autoOn){alert('Naka-AUTO ka pa! I-stop muna ang AUTO bago lumabas.');return 3;}
+ if(typeof isSpinning!=='undefined'&&isSpinning){alert('Hintayin munang matapos ang spin');return 3;}
+ saveBalance();location.href='PisoPlay.html';return 2;
+}
+function closeGame(){phoneBack();}
+
+let bal=(function(){let b=parseFloat(localStorage.getItem('pisoplay_balance'));return isNaN(b)?1000:b;})(),bets=[0.25,0.5,1,2,3,5,7,10,20,30,40,50,100,200,300,500,1000],betIndex=2,bet=bets[betIndex],board=[],isSpinning=false,autoOn=false,autoTimer=null,turboOn=false,totalSpins=0,totalBetAll=0,totalWinAll=0,soundOn=true,audioCtx=null,buySpinsLeft=0,scatterStack=Math.min(15,parseInt(localStorage.getItem('ga_stackCoins'))||0),spinsInWindow=0,windowAppearances=new Set(),buyQty=1,pendingScatter=false,lowBetStreak=0,stackBetSum=parseFloat(localStorage.getItem('ga_stackBetSum'))||0,stackCoinTotal=parseInt(localStorage.getItem('ga_stackCoinTotal'))||0,lockedFreeBet=0;
+let loyalty=parseInt(localStorage.getItem('pisoplay_loyaltyFreeSpins'))||0;
+let loyaltyPool=parseFloat(localStorage.getItem('pisoplay_loyaltyPool'))||0;
+let loyaltyNow=false,savedBetIndex=null;
+function saveLoyalty(){localStorage.setItem('pisoplay_loyaltyFreeSpins',loyalty);localStorage.setItem('pisoplay_loyaltyPool',Math.round(loyaltyPool*100)/100);}
+let symbols=['J','J','Q','Q','K','K','A','A','♥','♥','♠','♠','♣','♣','♦'];
+let symbolsNoWild=['J','J','Q','Q','K','K','A','A','♥','♥','♠','♠','♣','♣','♦'];
+// HIGH VOLATILITY LOCK - binaba JQKA/suits 60%, tinaas WILD pang-comeback
+let paytable={'WILD':[4,8,16],'♦':[0.02,0.06,0.10],'♥':[0.04,0.12,0.20],'♠':[0.04,0.12,0.20],'♣':[0.02,0.06,0.10],'A':[0.20,0.60,1.00],'K':[0.16,0.48,0.80],'Q':[0.12,0.36,0.60],'J':[0.08,0.24,0.40],'SCATTER':[0,0,0]};
+let allSymbols=Object.keys(paytable).filter(s=>s!=='SCATTER'&&s!=='WILD');
+const ROW_H=78;
+let cascadeMultipliers=[1,2,3,5,5];
+let freeCascadeMultipliers=[2,4,6,10,10];
+let currentIsFree=false;
+let voiceNames={'J':'Jack','Q':'Queen','K':'King','A':'Ace','♥':'Heart','♠':'Spade','♣':'Club','♦':'Diamond','WILD':'Wild','SCATTER':'Scatter'};
+let multWords={1:'',2:'double',3:'triple',4:'four times',5:'five times',6:'six times',10:'ten times'};
+let goldenWindowSpin=0,goldenLowGiven=0,goldenHighGiven=0,goldenLowTarget=1,goldenHighTarget=2;
+function fmt(n){return (Math.round(n*100)/100).toFixed(2)}
+function effBet(){return (buySpinsLeft>0&&lockedFreeBet>0)?lockedFreeBet:bet;}
+function stackBetAvg(){return stackCoinTotal>0?Math.round((stackBetSum/stackCoinTotal)*100)/100:0;}
+function saveStackBet(){try{localStorage.setItem('ga_stackBetSum',stackBetSum);localStorage.setItem('ga_stackCoinTotal',stackCoinTotal);localStorage.setItem('ga_stackCoins',scatterStack);}catch(e){}}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
+function setWinMode(on){document.querySelectorAll('.col').forEach(c=>{if(on)c.classList.add('win-mode');else c.classList.remove('win-mode')})}
+function setupNewWindow(){windowAppearances=new Set();let count=2+Math.floor(Math.random()*4);let pf=ppScatterFactor();if(pf>1&&Math.random()<(pf-1)*2&&count<6)count++;if(pf<1&&Math.random()<(1-pf)*3&&count>1)count--;while(windowAppearances.size<count){windowAppearances.add(Math.floor(Math.random()*10))}spinsInWindow=0}
+function updateMultPillLabels(){let isFree=currentIsFree||buySpinsLeft>0;let p1=document.getElementById('pill-x1'),p2=document.getElementById('pill-x2'),p3=document.getElementById('pill-x3'),p5=document.getElementById('pill-x5'),p10=document.getElementById('pill-x10');if(!p1)return;if(isFree){p1.innerText='x2';p2.innerText='x4';p3.innerText='x6';p5.style.display='none';p10.style.display='flex';p10.innerText='x10'}else{p1.innerText='x1';p2.innerText='x2';p3.innerText='x3';p5.style.display='flex';p5.innerText='x5';p10.style.display='none'}}
+function updateMultDisplay(mult){updateMultPillLabels();['pill-x1','pill-x2','pill-x3','pill-x5','pill-x10'].forEach(id=>{let el=document.getElementById(id);if(el)el.classList.remove('active')});if(mult===0)return;let isFree=currentIsFree||buySpinsLeft>0;if(isFree){let m={2:'pill-x1',4:'pill-x2',6:'pill-x3',10:'pill-x10'};let el=document.getElementById(m[mult]);if(el)el.classList.add('active')}else{let m={1:'pill-x1',2:'pill-x2',3:'pill-x3',5:'pill-x5'};let el=document.getElementById(m[mult]);if(el)el.classList.add('active')}}
+function ensureAudio(){/* audio tinanggal muna, MP3 ang ipapalit */}
+function playBeep(f){/* beep tinanggal muna */}
+function speak(t){/* TTS tinanggal muna */}
+function makeCell(s,g,w){return{s:s,golden:!!g,wild:!!w}}
+function getDisplay(c){let g=c.s;if(c.wild)return '<div class="wild-box"><div class="star">🃏</div><div class="txt">WILD</div></div>';let gold=c.golden?' golden-bg':'';if(g==='J')return '<div class="face-card jack'+gold+'"><div class="corner-f">J</div><div class="face-wrap"><div class="face-emoji">🤵🏻</div><div class="face-name">JACK</div></div></div>';if(g==='Q')return '<div class="face-card queen'+gold+'"><div class="corner-f">Q</div><div class="face-wrap"><div class="face-emoji">👸🏼</div><div class="face-name">QUEEN</div></div></div>';if(g==='K')return '<div class="face-card king'+gold+'"><div class="corner-f">K</div><div class="face-wrap"><div class="face-emoji">🤴🏽</div><div class="face-name">KING</div></div></div>';if(g==='A')return '<div class="ace-card'+gold+'"><div class="corner-a">A</div><div class="spade-wrap"><div class="big-spade">♠</div><div class="ace-word">ACE</div></div></div>';if(g==='♥')return '<div class="suit-card red'+gold+'"><div class="big-suit">♥</div><div class="small-suit">HEART</div></div>';if(g==='♠')return '<div class="suit-card black'+gold+'"><div class="big-suit">♠</div><div class="small-suit">SPADE</div></div>';if(g==='♣')return '<div class="suit-card black'+gold+'"><div class="big-suit">♣</div><div class="small-suit">CLUB</div></div>';if(g==='♦')return '<div class="suit-card red'+gold+'"><div class="big-suit">♦</div><div class="small-suit">DIAMOND</div></div>';if(g==='SCATTER')return '<div class="scatter-coin"><div class="coin-star">⭐</div><div class="coin-txt">SCATTER</div></div>';return g}
+function openBuyModal(){if(isSpinning||autoOn||loyalty>0)return;buyQty=1;updateBuyModal();let m=document.getElementById('buyModal');m.classList.add('show');m.style.display='flex'}
+function closeBuyModal(){let m=document.getElementById('buyModal');m.classList.remove('show');m.style.display='none'}
+function updateBuyModal(){let p=bet*45,t=p*buyQty;document.getElementById('buyBetVal').innerText=bet;document.getElementById('buyQtyVal').innerText=buyQty;document.getElementById('buyPriceVal').innerText=p;document.getElementById('buyTotalVal').innerText=t}
+function changeBuyBet(d){betIndex+=d;if(betIndex<0)betIndex=0;if(betIndex>bets.length-1)betIndex=bets.length-1;bet=bets[betIndex];renderFull(false,null);updateBuyModal()}
+function changeBuyQty(d){buyQty+=d;if(buyQty<1)buyQty=1;if(buyQty>5)buyQty=5;updateBuyModal()}
+function confirmBuyBonus(){let p=bet*45,t=p*buyQty;if(bal<t)return;bal=Math.round((bal-t)*100)/100;ppAddBet(t/bet);ppTurnover(t);ppBetDay(t);lockedFreeBet=bet;if(stackCoinTotal>0){stackBetSum=Math.round(stackBetSum*Math.pow(0.8,buyQty)*100)/100;saveStackBet();}buySpinsLeft=buyQty*10;closeBuyModal();updateUI();speak('Buy spin');spin()}
+function updateUI(){saveBalance();document.getElementById('bal').innerText=fmt(bal);let b2=document.getElementById('bal2');if(b2)b2.innerText=fmt(bal);document.getElementById('bet').innerText=bet;document.getElementById('bet2').innerText=bet;document.getElementById('statSpin').innerText=totalSpins;document.getElementById('statTotalBet').innerText=totalBetAll;document.getElementById('statTotalWin').innerText=fmt(totalWinAll);let fl=document.getElementById('freeSpinLabel');if(loyalty<=0&&!loyaltyNow&&savedBetIndex!==null&&buySpinsLeft<=0){betIndex=savedBetIndex;bet=bets[betIndex];savedBetIndex=null;document.getElementById('bet2').innerText=bet;}
+if(fl){if(buySpinsLeft>0){fl.style.display='inline';fl.innerText='FREE: '+buySpinsLeft}else if(loyalty>0){fl.style.display='inline';fl.innerText='🎁 LOYALTY: '+loyalty+' • bet ₱1'}else fl.style.display='none'}
+let sBtn=document.getElementById('spinBtn');if(sBtn)sBtn.innerHTML='<span class="spin-ico">'+(loyalty>0&&buySpinsLeft<=0?'🎁':'↻')+'</span>'+(loyalty>0&&buySpinsLeft<=0?'LOYALTY':'SPIN');let si=document.getElementById('stackInfo');if(si)si.innerText='STACK: '+scatterStack+'/15 • STACK BET: '+fmt(stackBetAvg())+(buySpinsLeft>0&&lockedFreeBet>0?' • FREE BET: '+fmt(lockedFreeBet):'');let sb=document.getElementById('spinBtn');if(sb)sb.disabled=isSpinning||autoOn;let locked=isSpinning||autoOn;let bm=document.getElementById('betMinus');if(bm)bm.disabled=locked;let bp=document.getElementById('betPlus');if(bp)bp.disabled=locked;let cb=document.getElementById('coinBtn');if(cb)cb.disabled=locked;let pop=document.getElementById('betPopup');if(pop&&locked)pop.style.display='none';if(!isSpinning){currentIsFree=buySpinsLeft>0;updateMultPillLabels();if(currentIsFree)updateMultDisplay(2);else updateMultDisplay(1)}}
+function togglePayModal(){let m=document.getElementById('payModal'),g=document.getElementById('mainGame');let isOpen=m.classList.contains('show');if(isOpen){m.classList.remove('show');m.style.display='none';g.style.display='block';window.scrollTo(0,0)}else{m.classList.add('show');m.style.display='block';g.style.display='none';window.scrollTo(0,0)}}
+function renderFull(anim,replaced){let be=document.getElementById('board');be.innerHTML='';for(let reel=0;reel<5;reel++){let col=document.createElement('div');col.className='col';col.id='col-'+reel;for(let row=0;row<4;row++){let cell=board[reel][row];let card=document.createElement('div');card.className='card-abs'+(cell.s==='SCATTER'?' scatter-slot':'')+(cell.golden?' golden-glow':'');card.id='c'+(reel*4+row);card.innerHTML=getDisplay(cell);let isRep=replaced&&replaced.has(reel*4+row);if(anim&&!replaced){card.style.top=(-ROW_H*(4-row))+'px';setTimeout(()=>{card.style.top=(row*ROW_H)+'px'},20+reel*80+row*40)}else if(isRep){card.style.top=(-ROW_H)+'px';setTimeout(()=>{card.style.top=(row*ROW_H)+'px'},20)}else{card.style.top=(row*ROW_H)+'px'}col.appendChild(card)}be.appendChild(col)}updateUI()}
+function resetGoldenWindow(){goldenWindowSpin=0;goldenLowGiven=0;goldenHighGiven=0;goldenLowTarget=1;goldenHighTarget=1+Math.floor(Math.random()*2)}
+function applyGoldenToBoard(){return;}
+function applyGoldenAceToBoard(){let aceCells=[];for(let reel=1;reel<5;reel++)for(let row=0;row<4;row++){let cell=board[reel][row];if(cell.s==='A'){cell.golden=false;aceCells.push(cell)}}if(aceCells.length===0)return;let goldenCount=1;if(aceCells.length>=4&&aceCells.length<=5)goldenCount=2;if(aceCells.length>=6)goldenCount=3;aceCells.sort(()=>Math.random()-0.5);for(let i=0;i<goldenCount&&i<aceCells.length;i++){aceCells[i].golden=true}}
+function isJQKA(s){return s==='J'||s==='Q'||s==='K'||s==='A'}
+function countJQKAInReel(reel,sym){let c=0;for(let r=0;r<4;r++){if(board[reel]&&board[reel][r].s===sym)c++}return c}
+function pickSymbolForReel(reel,counts){for(let t=0;t<20;t++){let pool=(reel===0)?symbolsNoWild:symbols;let sym=pool[Math.floor(Math.random()*pool.length)];if(isJQKA(sym)&&counts[sym]>=2)continue;counts[sym]=(counts[sym]||0)+1;return sym}let pool2=(reel===0)?symbolsNoWild:symbols;for(let i=0;i<pool2.length;i++){let s2=pool2[i];if(isJQKA(s2)&&counts[s2]>=2)continue;counts[s2]=(counts[s2]||0)+1;return s2}return '♦'}
+function generateBoard(force){let b=[];for(let reel=0;reel<5;reel++){let col=[];let counts={};for(let row=0;row<4;row++){let sym=pickSymbolForReel(reel,counts);col.push(makeCell(sym,false,false))}b.push(col)}if(force>0){let pos=[];while(pos.length<force){let r=Math.floor(Math.random()*5),row=Math.floor(Math.random()*4),k=r+'-'+row;if(!pos.includes(k))pos.push(k)}pos.forEach(p=>{let pa=p.split('-');b[parseInt(pa[0])][parseInt(pa[1])]=makeCell('SCATTER',false,false)})}board=b;applyGoldenToBoard();applyGoldenAceToBoard();return b}
+function randomCell(reel){let pool=(reel===0)?symbolsNoWild:symbols;for(let t=0;t<20;t++){let sym=pool[Math.floor(Math.random()*pool.length)];if(isJQKA(sym)){let cur=0;for(let r=0;r<4;r++){if(board[reel]&&board[reel][r].s===sym)cur++}if(cur>=2)continue}return makeCell(sym,false,false)}return makeCell('♦',false,false)}
+function countScatters(){let cnt=0,cells=new Set();for(let reel=0;reel<5;reel++)for(let row=0;row<4;row++){if(board[reel][row].s==='SCATTER'){cnt++;cells.add(reel*4+row)}}return{count:cnt,cells:cells}}
+function evaluateWays(){let bestWin=0,bestCells=new Set(),bestOne=null;allSymbols.forEach(sym=>{let counts=[0,0,0,0,0];for(let reel=0;reel<5;reel++)for(let row=0;row<4;row++){let cell=board[reel][row];if(cell.s==='SCATTER')continue;if(cell.wild)counts[reel]++;else if(cell.s===sym)counts[reel]++}let len=0;for(let reel=0;reel<5;reel++){if(counts[reel]>0)len++;else break}if(len>=3){let ways=1;for(let i=0;i<len;i++)ways*=counts[i];let pay=paytable[sym][len-3];let w=Math.round((effBet()*pay*ways)*100)/100;if(w>bestWin){bestWin=w;bestOne={sym:sym,win:w,len:len};bestCells=new Set();for(let reel=0;reel<len;reel++)for(let row=0;row<4;row++){let cell=board[reel][row];if(cell.s==='SCATTER')continue;if(cell.wild||cell.s===sym)bestCells.add(reel*4+row)}}}});return{winBase:bestWin,cells:bestCells,wins:bestOne?[bestOne]:[]}}
+function toggleTurbo(){turboOn=!turboOn;let b=document.getElementById('turboBtn');if(turboOn)b.classList.add('active');else b.classList.remove('active')}
+function toggleAuto(){autoOn=!autoOn;document.getElementById('autoLabel').textContent=autoOn?'Stop':'Auto';let b=document.getElementById('autoBtn');if(autoOn)b.classList.add('active');else b.classList.remove('active');if(autoOn){if(bal<bet&&buySpinsLeft<=0&&loyalty<=0){toggleAuto();return}spin();autoTimer=setInterval(()=>{if(!autoOn)return;if(isSpinning)return;if(bal<bet&&buySpinsLeft<=0&&loyalty<=0){toggleAuto();return}spin()},1400)}else{clearInterval(autoTimer);updateUI()}updateUI()}
+async function spin(){if(isSpinning)return;loyaltyNow=(buySpinsLeft<=0&&loyalty>0);if(loyaltyNow){if(savedBetIndex===null)savedBetIndex=betIndex;betIndex=2;bet=1;loyalty--;saveLoyalty();}let isFree=buySpinsLeft>0;if(!isFree&&!loyaltyNow&&bal<bet)return;ensureAudio();isSpinning=true;currentIsFree=isFree;updateMultPillLabels();if(isFree)updateMultDisplay(2);else updateMultDisplay(1);updateUI();await sleep(200);if(!isFree&&!loyaltyNow){bal=Math.round((bal-bet)*100)/100;totalBetAll+=bet;ppAddBet(1);ppTurnover(bet);ppBetDay(bet)}totalSpins++;let force=0,isStack=false,isEffect=false,willWin=false;if(!isFree){
+  if(scatterStack>=15){
+    // PATAS: effect spin agad kahit anong bet, free spins base sa STACK BET
+    isEffect=true;let roll=Math.random();if(roll<0.55){force=2;willWin=false}else{let r2=Math.random();if(r2<0.60)force=3;else if(r2<0.85)force=4;else force=5;willWin=true}
+  }else{
+    if(spinsInWindow>=10)setupNewWindow();if(windowAppearances.has(spinsInWindow)){isStack=true;force=Math.random()<0.5?1:2}spinsInWindow++;if(spinsInWindow>=10)setupNewWindow()
+  }
+}
+setWinMode(false);board=generateBoard(force);
+// HIGH VOLATILITY: 35% forced dead spin - gutom base game, hindi ginalaw scatter/golden window
+if(!isFree && !isStack && !isEffect && Math.random()<0.35){
+  // NATURAL DEAD SPIN: ulitin yung normal na generate hanggang sa walang panalo
+  // kaya mukhang totoong spin na natalo lang, hindi yung puro isang symbol per reel
+  for(let tries=0; tries<20; tries++){
+    let b2=[];
+    for(let reel=0; reel<5; reel++){
+      let col=[]; let counts={};
+      for(let row=0; row<4; row++){ col.push(makeCell(pickSymbolForReel(reel,counts),false,false)); }
+      b2.push(col);
+    }
+    board=b2;
+    if(evaluateWays().winBase<=0) break;
+  }
+    applyGoldenToBoard();applyGoldenAceToBoard();
+}
+renderFull(true,null);await sleep(750);let sInfo=countScatters(),sBonus=0,sFree=0;if(isStack){let addC=Math.min(sInfo.count,15-scatterStack);if(addC>0){stackBetSum=Math.round((stackBetSum+bet*addC)*100)/100;stackCoinTotal+=addC;scatterStack+=addC;saveStackBet();}}else if(isEffect){lockedFreeBet=stackBetAvg();scatterStack=0;saveStackBet();if(willWin&&sInfo.count>=3){stackBetSum=0;stackCoinTotal=0;saveStackBet();}spinsInWindow=0;setupNewWindow();if(willWin&&sInfo.count>=3){let idx=Math.min(sInfo.count,5)-3;sBonus=Math.round((bet*paytable['SCATTER'][idx])*100)/100;sFree=10;speak('Scatter')}}let totalWin=sBonus,cascadeCount=0;let activeMults=isFree?freeCascadeMultipliers:cascadeMultipliers;while(true){let res=evaluateWays();if(res.winBase<=0||res.cells.size===0)break;cascadeCount++;let mult=activeMults[Math.min(cascadeCount-1,activeMults.length-1)];let cw=Math.round((res.winBase*mult)*100)/100;totalWin=Math.round((totalWin+cw)*100)/100;document.getElementById('lastWin').innerText=fmt(totalWin);document.getElementById('winBar').innerText=fmt(totalWin);updateMultDisplay(mult);let best=res.wins.sort((a,b)=>b.win-a.win)[0];let vName=best?voiceNames[best.sym]:'Win';let mWord=multWords[mult]||'';let sText=mult===1?vName:(vName+' '+mWord);speak(sText);playBeep(500+cascadeCount*100);setWinMode(true);res.cells.forEach(idx=>{let el=document.getElementById('c'+idx);if(el)el.classList.add('win')});await sleep(700);setWinMode(false);let toRem=new Set(),toWild=new Set();res.cells.forEach(idx=>{let reel=Math.floor(idx/4),row=idx%4,cell=board[reel][row];if(cell.golden&&!cell.wild)toWild.add(idx);else toRem.add(idx)});toRem.forEach(idx=>{let el=document.getElementById('c'+idx);if(el)el.classList.add('clearing')});await sleep(280);toWild.forEach(idx=>{let reel=Math.floor(idx/4),row=idx%4;board[reel][row].golden=false;board[reel][row].wild=true;board[reel][row].s='WILD'});let rep=new Set();toRem.forEach(idx=>{let reel=Math.floor(idx/4),row=idx%4;board[reel][row]=randomCell(reel);rep.add(idx)});applyGoldenAceToBoard();renderFull(false,rep);await sleep(300);if(cascadeCount>=10)break}if(isEffect&&sInfo.count>=3&&willWin){sInfo.cells.forEach(idx=>{let el=document.getElementById('c'+idx);if(el)el.classList.add('win')});await sleep(600)}if(loyaltyNow){totalWin=Math.min(totalWin,Math.max(0,loyaltyPool));loyaltyPool=Math.round((loyaltyPool-totalWin)*100)/100;saveLoyalty();}
+if(totalWin>0){ppAddWin(totalWin/((isFree&&lockedFreeBet>0)?lockedFreeBet:bet));bal=Math.round((bal+totalWin)*100)/100;totalWinAll=Math.round((totalWinAll+totalWin)*100)/100;document.getElementById('lastWin').innerText=fmt(totalWin);document.getElementById('winBar').innerText=fmt(totalWin)}else{document.getElementById('lastWin').innerText='0.00';document.getElementById('winBar').innerText='0.00'}if(sFree>0)buySpinsLeft+=sFree;currentIsFree=buySpinsLeft>0;if(currentIsFree)updateMultDisplay(2);else updateMultDisplay(1);setWinMode(false);for(let r=0;r<5;r++)for(let c=0;c<4;c++){if(board[r][c].wild){board[r][c].wild=false;board[r][c].s='J'}}isSpinning=false;loyaltyNow=false;if(isFree){buySpinsLeft--;updateUI();if(buySpinsLeft>0){await sleep(600);spin()}}else{updateUI();if(buySpinsLeft>0){await sleep(600);spin()}}}
+function selectBet(i){if(isSpinning||autoOn)return;betIndex+=d;if(betIndex<0)betIndex=0;if(betIndex>bets.length-1)betIndex=bets.length-1;bet=bets[betIndex];renderFull(false,null)}
+function toggleBetPopup(){if(isSpinning||autoOn||buySpinsLeft>0||loyalty>0)return;let p=document.getElementById('betPopup');if(p.style.display==='block'){p.style.display='none'}else{let h='';let sorted=[...bets].sort((a,b)=>b-a);
+sorted.forEach((b)=>{let i=bets.indexOf(b);let sel=(i===betIndex)?'background:#5a5a2a;color:#fff;box-shadow:inset 0 0 0 2px #ffd700;':'background:#1a1a00;color:#fff;';h+='<button onclick="selectBet('+i+')" style="'+sel+'">'+b+'</button>';});document.getElementById('betList').innerHTML=h;p.style.display='block'}}
+function selectBet(i){if(isSpinning||autoOn||buySpinsLeft>0)return;betIndex=i;bet=bets[betIndex];document.getElementById('betPopup').style.display='none';renderFull(false,null)}
+setupNewWindow();board=generateBoard(0);renderFull(false,null);currentIsFree=false;updateMultPillLabels();updateMultDisplay(1);
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+</html>

@@ -1,0 +1,405 @@
+<!-- GoldenAce2 GA2 v38 - nice lucky wow -->
+<!DOCTYPE html>
+<html lang="tl">
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>GOLDEN ACE 2</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;font-family:Arial,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3f1518 0%,#26090b 55%,#120405 100%);color:#fff;text-align:center;overflow-x:hidden}
+.header{display:flex;align-items:center;justify-content:flex-start;background:#0b1226;padding:4px 10px;border-bottom:2px solid #ffc107}
+.lobbyBtn{background:#ffc107;color:#000;border:none;border-radius:8px;padding:6px 14px;font-weight:900}
+
+.titleRow{position:relative}
+.buyBtn{position:absolute;right:-4px;top:84%;transform:translateY(-50%);z-index:20;background:linear-gradient(180deg,#d9b84a,#a8842a);color:#241a02;border:2px solid #6b5416;border-radius:10px 0 0 10px;padding:10px 3px;font-weight:900;font-size:11px;letter-spacing:1px;writing-mode:vertical-rl;box-shadow:-2px 2px 5px rgba(0,0,0,.5)}
+.title{font-family:Georgia,serif;font-size:28px;font-weight:900;letter-spacing:3px;margin-top:6px;background:linear-gradient(#fff8c0,#ffd700 35%,#b8860b 65%,#ffea00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:12px;color:#00e5ff;margin-top:2px}
+.wrap{width:calc(100% - 16px);max-width:420px;margin:14px auto;padding:0 8px}
+.wrap{background:linear-gradient(180deg,#4a1a1e,#331014 40%,#20080a);border:2px solid #9a7b24;border-radius:18px;padding:10px 5px;box-shadow:0 0 0 2px #3a2410,inset 0 0 24px rgba(0,0,0,.6);position:relative}
+.wrap:before{content:'✦ ✦ ✦';position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#331014;color:#c9a227;padding:0 12px;font-size:13px;letter-spacing:6px;border-radius:10px}
+
+.multBar{display:flex;background:linear-gradient(180deg,#8a6d1f,#6b5416);border:2px solid #4a380d;border-radius:24px;overflow:hidden;margin-bottom:8px;box-shadow:inset 0 2px 5px rgba(255,255,255,.25),inset 0 -3px 6px rgba(0,0,0,.45)}
+.multBar div{flex:1;padding:9px 0;font-size:19px;font-weight:900;color:#3a2c05;border-right:1px solid rgba(0,0,0,.35)}
+.multBar div:last-child{border-right:none}
+.multBar div.on{background:linear-gradient(180deg,#f3e2a0,#d9b84a);color:#241a02;box-shadow:inset 0 2px 5px rgba(255,255,255,.6)}
+.outlets{display:flex;gap:4px;padding:0 3px;margin-bottom:-3px}
+.outlets div{flex:1;height:16px;background:linear-gradient(180deg,#cfd4d8,#8f979e 70%,#6e767d);border:1px solid #565e64;border-bottom:none;border-radius:7px 7px 0 0;box-shadow:inset 0 2px 3px rgba(255,255,255,.7)}
+.board{background:radial-gradient(ellipse at center,#241a38 0%,#171126 55%,#0d0918 100%);border:1px solid #8a6d1f;border-radius:12px;padding:3px;box-shadow:inset 0 0 20px #000}
+.col{background:rgba(255,255,255,.045);border-radius:8px;padding:0}
+.title{text-shadow:0 1px 0 #3a2410}
+.sub{color:#cbb26a;font-weight:900;letter-spacing:2px}
+
+.board{display:flex;gap:4px}
+.col{flex:1;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.cell{height:84px;position:relative}
+@keyframes dropIn{0%{transform:translateY(-170px);opacity:0}60%{transform:translateY(8px);opacity:1}80%{transform:translateY(-5px)}100%{transform:translateY(0);opacity:1}}
+.cell.drop{animation:dropIn .55s ease-out backwards}
+.suit-card,.ace-card,.face-card{width:100%;height:100%;background:#d9d9d9;border:2px solid #bbb;border-radius:8px;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #aaa}
+.suit-card.red{color:#e11d48}.suit-card.black{color:#111}
+.golden-bg{background:linear-gradient(#fff8b0,#ffd700 40%,#f5b301 70%,#ffec8b)!important;border:2px solid #fff3a6!important;box-shadow:0 0 14px #ffd700,0 0 8px #fff3a6}
+.big-suit{font-size:42px;line-height:1}
+.small-suit{display:none;font-size:9px;font-weight:900;letter-spacing:1px;margin-top:2px}
+.suit-inner{text-align:center}
+.corner{position:absolute;top:4px;left:6px;font-size:15px;font-weight:900;font-family:Georgia,serif}
+.ace-card .spade-wrap{position:relative;text-align:center;line-height:1}
+.ace-letter{font-family:Georgia,serif;font-size:66px;font-weight:900;color:#111;line-height:1}
+.ace-card{background:#d9d9d9!important;border:2px solid #bbb!important;box-shadow:0 3px 0 #aaa!important}
+.ace-spade{font-size:62px;line-height:1;color:#111}
+.ace-corner{position:absolute;display:flex;flex-direction:column;align-items:center;line-height:1;color:#111;font-family:Georgia,serif;font-weight:900;font-size:17px}
+.ace-corner .ace-mini{font-size:14px}
+.ace-corner.tl{top:4px;left:6px}
+.ace-corner.br{bottom:4px;right:6px;transform:rotate(180deg)}
+.ace-card.golden-bg{background:linear-gradient(#fff8b0,#ffd700 40%,#f5b301 70%,#ffec8b)!important;border:2px solid #8a6400!important;box-shadow:inset 0 0 0 2px #ffec8b,inset 0 0 0 3px rgba(138,100,0,.8),0 0 14px #ffd700!important}
+.ace-card.golden-bg .ace-spade,.ace-card.golden-bg .ace-corner{color:#111;text-shadow:none}
+
+.ace-card .big-spade{font-size:64px;color:#ffc400;text-shadow:0 1px 0 #9a6a00,0 0 6px rgba(255,196,0,.55)}
+.ace-card.golden-bg .big-spade{color:#fff;text-shadow:0 1px 2px rgba(122,90,0,.65)}
+.ace-card .ace-word{display:none;position:absolute;top:58%;left:50%;transform:translate(-50%,-50%);font-size:14px;font-weight:900;color:#fff;text-shadow:0 0 3px #ffd700,0 1px 0 #000;background:rgba(0,0,0,.35);padding:2px 4px;border-radius:4px}
+.face-wrap{text-align:center;line-height:1}
+.face-emoji{font-size:50px;display:block}
+.face-name{display:none;font-size:9px;font-weight:900;letter-spacing:1px;margin-top:2px;font-family:Georgia,serif}
+.face-card.jack{border-color:#3b82f6}.face-card.jack .corner,.face-card.jack .face-name{color:#1e40af}
+.face-card.queen{border-color:#ec4899}.face-card.queen .corner,.face-card.queen .face-name{color:#b91c1c}
+.face-card.king{border-color:#d97706}.face-card.king .corner,.face-card.king .face-name{color:#92400e}
+.wild-box{width:100%;height:100%;background:radial-gradient(circle,#ff1493,#8b008b);display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #ffd700;border-radius:8px;box-shadow:0 3px 0 #aaa}
+.wild-box .star{font-size:18px}.wild-box .txt{font-size:12px;font-weight:900;color:#ffd700;letter-spacing:1px}
+.scatter-cell{display:flex;align-items:center;justify-content:center}
+.scatter-coin{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff8b0,#ffd700 45%,#b87a00 75%,#8b5a00);border:3px solid #fff3a6;box-shadow:0 3px 0 #7a5200,0 0 14px rgba(255,215,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.scatter-coin .coin-star{font-size:24px}.scatter-coin .coin-txt{font-size:7px;font-weight:900;color:#5a2e00;letter-spacing:1px}
+.spinBtn{margin:16px auto;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff3a6,#f5b301 55%,#8b5a00);border:3px solid #fff3a6;font-weight:900;color:#5a2e00;font-size:14px;display:block}
+#msg{min-height:22px;font-weight:900;color:#ffd700}
+.panel{position:fixed;left:0;right:0;bottom:0;background:#0a1f14;border-top:2px solid #ffc107;padding:8px 10px 12px;z-index:50}
+.winLine{font-size:20px;font-weight:900;margin-bottom:6px}.winLine span{color:#ffd700}
+.controls{display:flex;align-items:flex-start;justify-content:space-around;max-width:430px;margin:0 auto}
+.ctl{background:none;border:none;color:#fff;font-weight:700;font-size:13px;width:64px}
+.ctl .ico{width:52px;height:52px;margin:0 auto 3px;border-radius:50%;background:#263238;border:2px solid #546e7a;display:flex;align-items:center;justify-content:center;font-size:24px}
+.ctl .ico.gold{background:radial-gradient(circle at 30% 30%,#fff3a6,#f5b301);border-color:#ffd700}
+.spinBtn{margin:0;width:92px;height:92px;font-size:15px;flex-shrink:0}
+.balLine{margin-top:6px;font-size:18px;font-weight:900}.balLine span{color:#ffd700}
+.lv{display:inline-block;background:#37474f;color:#ffd700;border-radius:6px;padding:2px 8px;font-size:12px;margin-right:8px;vertical-align:2px}
+body{padding-bottom:190px}
+
+
+
+.cell.dim{opacity:.55;filter:grayscale(.35) brightness(.85);animation:none}
+.cell.winGlow{z-index:5}
+.cell.winGlow .suit-card,.cell.winGlow .ace-card,.cell.winGlow .face-card,.cell.winGlow .wild-box{animation:winFlash .9s ease-in-out infinite alternate;border:3px solid #d9b84a}
+@keyframes winFlash{from{box-shadow:0 0 4px rgba(217,184,74,.5);filter:brightness(1.02)}to{box-shadow:0 0 12px rgba(217,184,74,.75);filter:brightness(1.12)}}
+.cell.explode{transition:transform .38s ease-in,opacity .38s ease-in;transform:scale(.15) rotate(14deg);opacity:0}
+#comboAmt{animation:amtPop .35s ease-out}
+@keyframes amtPop{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}60%{transform:translate(-50%,-50%) scale(1.18);opacity:1}100%{transform:translate(-50%,-50%) scale(1)}}
+.spark{position:absolute;z-index:32;color:#d9c27a;font-size:15px;opacity:.75;pointer-events:none;animation:sparkFly .8s ease-out forwards;text-shadow:0 0 10px #ffb300}
+@keyframes sparkFly{0%{transform:translate(0,0) scale(.5);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.3);opacity:0}}
+
+.cell.fall{animation:fallDown .42s ease-out backwards}
+@keyframes fallDown{from{transform:translateY(calc(var(--fall) * -88px))}to{transform:translateY(0)}}
+.cell.flipBack{position:relative}
+.cell.flipBack:after{content:'';position:absolute;inset:0;border-radius:8px;border:3px solid #fff3a6;background:repeating-linear-gradient(45deg,#b91c1c 0 8px,#7f1d1d 8px 16px);box-shadow:0 0 18px #ffe600;animation:flipCard .5s ease-in-out both;z-index:6}
+@keyframes flipCard{0%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+#intro{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 42%,#0d3b3e 0%,#07272b 55%,#031416 100%);z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .45s}
+#intro.hide{opacity:0;pointer-events:none}
+#intro h1{font-family:Georgia,serif;font-size:44px;letter-spacing:2px;background:linear-gradient(#fff3c4,#e8c95a 45%,#9a7b24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:22px}
+#intro button{background:linear-gradient(180deg,#ffb340,#f07d00);color:#fff;border:2px solid #ffd9a0;border-radius:8px;padding:13px 58px;font-size:22px;font-weight:900;letter-spacing:3px;box-shadow:0 4px 0 #9a4d00}
+#comboLabel{display:none;position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:30;background:linear-gradient(90deg,transparent,rgba(180,30,0,.9),transparent);color:#ffe9a8;font-weight:900;font-size:19px;letter-spacing:2px;padding:3px 34px;white-space:nowrap}
+#comboAmt{display:none;position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);z-index:31;font-size:64px;font-weight:900;color:#ffd23e;text-shadow:0 3px 0 #9a4d00,0 0 10px rgba(255,170,0,.45);pointer-events:none}
+.cell.winGlow{animation:winPulse .9s ease-in-out infinite alternate}
+@keyframes winPulse{from{filter:brightness(1)}to{filter:brightness(1.06)}}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:200;align-items:center;justify-content:center;padding:14px}
+.modal.show{display:flex}.mbox{background:#1c0f14;border:2px solid #9a7b24;border-radius:16px;padding:16px;width:100%;max-width:390px;max-height:88vh;overflow-y:auto;text-align:left}
+.mbox h2{color:#e8c95a;text-align:center;margin-bottom:10px}
+.payRow{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3a2a30;padding:8px 2px;font-weight:700}
+.payRow .sym{font-size:20px}.payRow .vals{color:#9be15d;text-align:right;font-size:13px;line-height:1.5}
+.note{font-size:12px;color:#cbb26a;line-height:1.6;margin:10px 0}
+.menuBtn{display:block;width:100%;background:#2a1a20;color:#fff;border:1px solid #6b5416;border-radius:10px;padding:14px;margin:8px 0;font-weight:900;font-size:16px}
+.menuBtn.sel{background:#d9b84a;color:#241a02}
+.closeBtn{display:block;width:100%;background:#8a6d1f;color:#fff;border:none;border-radius:10px;padding:13px;margin-top:12px;font-weight:900}
+#freeBanner{display:none;position:fixed;inset:0;background:radial-gradient(ellipse at center,rgba(90,40,0,.94),rgba(20,5,0,.97));z-index:300;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+#freeBanner.show{display:flex}
+#freeBanner .coin{font-size:74px}
+#freeBanner h1{font-size:52px;line-height:1;color:#f3e2a0;text-shadow:0 3px 0 #6b5416;margin:10px 0}
+#freeBanner .cnt{background:#6b5416;color:#fff;font-size:26px;font-weight:900;border-radius:12px;padding:10px 26px;border:2px solid #d9b84a}
+#freeBanner p{color:#e8c95a;font-weight:900;margin-top:16px}
+.cell.winGlow .suit-card,.cell.winGlow .ace-card,.cell.winGlow .face-card,.cell.winGlow .wild-box{border:3px solid #ffe600;box-shadow:0 0 16px #ffe600;transform:scale(1.05)}
+.cell.dim{opacity:.45}
+.betModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;align-items:center;justify-content:center;padding:16px}
+.betModal.show{display:flex}.betBox{background:#111a3a;border:1px solid #ffc107;border-radius:16px;padding:18px;width:100%;max-width:380px}
+.betBox h2{color:#ffc107;margin-bottom:12px}.betGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.betGrid button{background:#1a2450;color:#fff;border:1px solid #2b3a7a;border-radius:10px;padding:12px 0;font-weight:900}
+.betGrid button.sel{background:#ffc107;color:#000}
+
+</style>
+</head>
+<body>
+<div class="header"><button class="lobbyBtn" onclick="location.href='PisoPlay.html'">◀ Lobby</button></div>
+<div class="titleRow"><div class="title">GOLDEN ACE 2</div></div>
+<div class="sub">5x4 • 1,024 WAYS</div>
+<div id="intro"><h1>GOLDEN ACE 2</h1><button onclick="playIntro()">PLAY</button></div>
+<div class="wrap"><div id="comboLabel">COMBO 1</div><div id="comboAmt">0.00</div><button class="buyBtn" onclick="document.getElementById('freeBanner').classList.add('show')">⭐ BUY SPIN</button><div class="multBar"><div class="on" id="mult1">x1</div><div id="mult2">x2</div><div id="mult3">x3</div><div id="mult5">x5</div></div><div class="outlets"><div></div><div></div><div></div><div></div><div></div></div><div class="board" id="board"></div><div id="msg"></div></div>
+<div class="panel">
+<div class="winLine">WIN&nbsp; <span>₱ <span id="winAmt">0.00</span></span></div>
+<div class="controls">
+<button class="ctl" onclick="showModal('payModal')"><div class="ico">⚙️</div>Paytable</button>
+<button class="ctl" onclick="openBet()"><div class="ico gold">🪙</div>Bet ₱<br><span id="betAmt">1</span></button>
+<button class="spinBtn" onclick="spin()">↻<br>SPIN</button>
+<button class="ctl" onclick="showModal('autoModal')"><div class="ico">🔁</div>Auto</button>
+<button class="ctl" onclick="showModal('turboModal')"><div class="ico">⚡</div>Turbo</button>
+</div>
+<div class="balLine"><span class="lv">LV 0</span>Balance <span>₱ <span id="balAmt">0.00</span></span></div>
+</div>
+<div class="betModal" id="betModal"><div class="betBox"><h2>Piliin ang taya</h2><div class="betGrid" id="betGrid"></div>
+<button class="ctl" style="width:100%;margin-top:14px;background:#ffc107;color:#000;border-radius:10px;padding:12px;font-weight:900" onclick="document.getElementById('betModal').classList.remove('show')">ISARA</button></div></div>
+
+<div class="modal" id="payModal"><div class="mbox"><h2>Paytable</h2>
+<div class="note">Bayad kada way, bet = 1. Ang WILD ay pamalit sa lahat ng symbol maliban sa SCATTER. Ang golden card na kasama sa panalo ay magiging WILD.</div>
+<div class="payRow"><span class="sym">♠ ACE</span><span class="vals">x5&nbsp; 1.00<br>x4&nbsp; 0.60<br>x3&nbsp; 0.20</span></div><div class="payRow"><span class="sym">🤴🏽 KING</span><span class="vals">x5&nbsp; 0.80<br>x4&nbsp; 0.48<br>x3&nbsp; 0.16</span></div><div class="payRow"><span class="sym">👸🏼 QUEEN</span><span class="vals">x5&nbsp; 0.60<br>x4&nbsp; 0.36<br>x3&nbsp; 0.12</span></div><div class="payRow"><span class="sym">🤵🏻 JACK</span><span class="vals">x5&nbsp; 0.40<br>x4&nbsp; 0.24<br>x3&nbsp; 0.08</span></div><div class="payRow"><span class="sym">♠ SPADE</span><span class="vals">x5&nbsp; 0.20<br>x4&nbsp; 0.12<br>x3&nbsp; 0.04</span></div><div class="payRow"><span class="sym">♥ HEART</span><span class="vals">x5&nbsp; 0.20<br>x4&nbsp; 0.12<br>x3&nbsp; 0.04</span></div><div class="payRow"><span class="sym">♦ DIAMOND</span><span class="vals">x5&nbsp; 0.10<br>x4&nbsp; 0.06<br>x3&nbsp; 0.02</span></div><div class="payRow"><span class="sym">♣ CLUB</span><span class="vals">x5&nbsp; 0.10<br>x4&nbsp; 0.06<br>x3&nbsp; 0.02</span></div>
+<div class="payRow"><span class="sym">⭐ SCATTER</span><span class="vals">3 = 10 FREE SPINS</span></div>
+<div class="note">Multiplier: cascade 1 = x1, cascade 2 = x2, cascade 3 = x3, cascade 4 pataas = x5.<br>Sa free spins: x2, x4, x6, x10.</div>
+<button class="closeBtn" onclick="hideModal('payModal')">ISARA</button></div></div>
+<div class="modal" id="autoModal"><div class="mbox"><h2>Auto Spin</h2>
+<button class="menuBtn" onclick="pickMenu(this)">10 spins</button><button class="menuBtn" onclick="pickMenu(this)">30 spins</button>
+<button class="menuBtn" onclick="pickMenu(this)">50 spins</button><button class="menuBtn" onclick="pickMenu(this)">100 spins</button>
+<button class="menuBtn" onclick="pickMenu(this)">∞ Walang tigil</button>
+<button class="closeBtn" onclick="hideModal('autoModal')">ISARA</button></div></div>
+<div class="modal" id="turboModal"><div class="mbox"><h2>Turbo</h2>
+<button class="menuBtn sel" onclick="pickMenu(this)">Off — normal</button>
+<button class="menuBtn" onclick="pickMenu(this)">⚡ Turbo — mabilis</button>
+<button class="menuBtn" onclick="pickMenu(this)">⚡⚡ Super Turbo — pinakamabilis</button>
+<button class="closeBtn" onclick="hideModal('turboModal')">ISARA</button></div></div>
+<div id="freeBanner" onclick="this.classList.remove('show')"><div class="coin">⭐🪙⭐</div><h1>FREE<br>SPINS</h1><div class="cnt">10 FREE SPINS</div><p>PINDUTIN PARA MAGSIMULA</p></div>
+<script>
+if(!localStorage.getItem('pisoplay_session')){location.href='PisoPlay.html';}
+
+let bal=parseFloat(localStorage.getItem('pisoplay_balance')); if(isNaN(bal))bal=0;
+let bets=[0.25,0.5,1,2,3,5,7,10,20,30,40,50,100,200,300,500,1000],bet=1;
+function fmt(n){return n.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function showBal(){document.getElementById('balAmt').innerText=fmt(bal);document.getElementById('betAmt').innerText=bet;}
+function ppTurnover(peso){try{let tl=parseFloat(localStorage.getItem('pisoplay_turnoverLeft'))||0;if(tl>0&&peso>0)localStorage.setItem('pisoplay_turnoverLeft',Math.max(0,Math.round((tl-peso)*100)/100));}catch(e){}}
+function ppBetDay(peso){try{let nick=localStorage.getItem('pisoplay_session')||'';if(!nick||peso<=0)return;let d=new Date();let key='pisoplay_betDay_'+nick+'_'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');let t=parseFloat(localStorage.getItem(key))||0;localStorage.setItem(key,Math.round((t+peso)*100)/100);}catch(e){}}
+function openBet(){let g=document.getElementById('betGrid');g.innerHTML='';bets.forEach(function(b){let btn=document.createElement('button');btn.innerText='₱'+b;if(b===bet)btn.className='sel';btn.onclick=function(){bet=b;showBal();document.getElementById('betModal').classList.remove('show');};g.appendChild(btn);});document.getElementById('betModal').classList.add('show');}
+let pool=['J','J','Q','Q','K','K','A','A','♥','♥','♠','♠','♣','♣','♦'];
+let board=[];
+function isJQKA(s){return s==='J'||s==='Q'||s==='K'||s==='A';}
+function pick(reel,counts){
+ for(let t=0;t<20;t++){
+  let s=pool[Math.floor(Math.random()*pool.length)];
+  if(isJQKA(s)&&(counts[s]||0)>=2)continue;
+  counts[s]=(counts[s]||0)+1;return s;
+ }
+ return '♦';
+}
+function genBoard(){
+ board=[];
+ for(let reel=0;reel<5;reel++){
+  let col=[],counts={};
+  for(let row=0;row<4;row++)col.push({s:pick(reel,counts),golden:false,wild:false});
+  board.push(col);
+ }
+ // golden Ace sa reels 2-5, gaya ng luma
+ let aces=[];
+ for(let reel=1;reel<5;reel++)for(let row=0;row<4;row++)if(board[reel][row].s==='A')aces.push(board[reel][row]);
+ if(aces.length){
+  let n=aces.length>=6?3:(aces.length>=4?2:1);
+  aces.sort(()=>Math.random()-0.5);
+  for(let i=0;i<n&&i<aces.length;i++)aces[i].golden=true;
+ }
+}
+function cellHTML(c){
+ let gold=c.golden?' golden-bg':'';
+ if(c.wild)return '<div class="wild-box"><div class="star">🃏</div><div class="txt">WILD</div></div>';
+ if(c.s==='SCATTER')return '<div class="scatter-cell" style="height:100%"><div class="scatter-coin"><div class="coin-star">⭐</div><div class="coin-txt">SCATTER</div></div></div>';
+ if(c.s==='A')return '<div class="ace-card'+gold+'"><div class="ace-corner tl"><span>A</span></div><div class="ace-spade">♠</div><div class="ace-corner br"><span>A</span></div></div>';
+ if(c.s==='J')return '<div class="face-card jack'+gold+'"><div class="corner">J</div><div class="face-wrap"><div class="face-emoji">🤵🏻</div><div class="face-name">JACK</div></div></div>';
+ if(c.s==='Q')return '<div class="face-card queen'+gold+'"><div class="corner">Q</div><div class="face-wrap"><div class="face-emoji">👸🏼</div><div class="face-name">QUEEN</div></div></div>';
+ if(c.s==='K')return '<div class="face-card king'+gold+'"><div class="corner">K</div><div class="face-wrap"><div class="face-emoji">🤴🏽</div><div class="face-name">KING</div></div></div>';
+ let red=(c.s==='♥'||c.s==='♦');
+ let name={'♥':'HEART','♠':'SPADE','♣':'CLUB','♦':'DIAMOND'}[c.s];
+ return '<div class="suit-card '+(red?'red':'black')+gold+'"><div class="suit-inner"><div class="big-suit">'+c.s+'</div><div class="small-suit">'+name+'</div></div></div>';
+}
+function render(drop){
+ let be=document.getElementById('board');be.innerHTML='';
+ for(let reel=0;reel<5;reel++){
+  let col=document.createElement('div');col.className='col';
+  for(let row=0;row<4;row++){
+   let cell=document.createElement('div');
+   let cc=board[reel][row];
+   cell.className='cell'+((drop&&cc.isNew!==false)?' drop':'')+((drop&&cc.fall>0)?' fall':'');
+   if(drop&&cc.fall>0)cell.style.setProperty('--fall',cc.fall);
+   cell.dataset.reel=reel;cell.dataset.row=row;
+   if(drop)cell.style.animationDelay=(reel*60)+'ms';
+   cell.innerHTML=cellHTML(board[reel][row]);
+   col.appendChild(cell);
+  }
+  be.appendChild(col);
+ }
+}
+
+
+
+let sndCache={},lobbySnd=null,voiceSnds=[],voiceTimers=[],voicePlayer=null;
+function playSnd(name,vol){
+ try{
+  if(!sndCache[name]){sndCache[name]=new Audio('mp3_files/'+name+'.mp3');sndCache[name].preload='auto';}
+  let a=sndCache[name];try{a.pause();a.currentTime=0;}catch(e){}a.volume=(vol==null?1:vol);a.play().catch(function(){});return a;
+ }catch(e){}
+}
+function startLobby(){
+ try{
+  if(!lobbySnd){lobbySnd=new Audio('mp3_files/lobby.mp3');lobbySnd.loop=true;lobbySnd.volume=.35;}
+  lobbySnd.play().catch(function(){});
+ }catch(e){}
+}
+document.addEventListener('click',function(e){
+ if(e.target.closest('.spinBtn')||e.target.closest('#intro'))return;
+ playSnd('click',.8);
+});
+function playIntro(){
+ startLobby();
+ document.getElementById('intro').classList.add('hide');
+ let preset=['A','K','Q','J','♠'];
+ board=preset.map(function(sym){let col=[];for(let r=0;r<4;r++)col.push({s:sym,golden:(sym==='A'),wild:false});return col;});
+ render(true);
+}
+function showModal(id){document.getElementById(id).classList.add('show');}
+function hideModal(id){document.getElementById(id).classList.remove('show');}
+function pickMenu(btn){let box=btn.parentElement;box.querySelectorAll('.menuBtn').forEach(function(b){b.classList.remove('sel');});btn.classList.add('sel');}
+function highlightWins(){
+ let syms=['A','K','Q','J','♠','♥','♦','♣'],winCells={},winSyms=[],pays={'A':[0,0,0,.20,.60,1],'K':[0,0,0,.16,.48,.80],'Q':[0,0,0,.12,.36,.60],'J':[0,0,0,.08,.24,.40],'♠':[0,0,0,.04,.12,.20],'♥':[0,0,0,.04,.12,.20],'♦':[0,0,0,.02,.06,.10],'♣':[0,0,0,.02,.06,.10]},totalWin=0;
+ syms.forEach(function(sym){
+  let reels=0;
+  for(let reel=0;reel<5;reel++){
+   let hit=board[reel].some(function(c){return c.s===sym||c.wild;});
+   if(!hit)break; reels++;
+  }
+  if(reels>=3){let ways=1;for(let reel=0;reel<reels;reel++){let cnt=board[reel].filter(function(c){return c.s===sym||c.wild;}).length;ways*=cnt;for(let row=0;row<4;row++)if(board[reel][row].s===sym||board[reel][row].wild)winCells[reel+'-'+row]=1;}totalWin+=pays[sym][reels]*ways*bet;winSyms.push(sym);}
+ });
+ let any=Object.keys(winCells).length>0;
+ let cl=document.getElementById('comboLabel'),ca=document.getElementById('comboAmt');
+ if(!any){cl.style.display='none';ca.style.display='none';return false;}
+ cl.innerText='COMBO '+combo;cl.style.display='block';
+ ca.innerText=fmt(totalWin*curMult);ca.style.display='block';
+ lastWinAmt=totalWin*curMult;lastWinCells=winCells;lastWinSyms=winSyms;document.getElementById('winAmt').innerText=fmt(spinWin);
+ setTimeout(function(){ca.style.display='none';},1500);
+
+ document.querySelectorAll('.cell').forEach(function(cell){
+  if(winCells[cell.dataset.reel+'-'+cell.dataset.row])cell.classList.add('winGlow');else cell.classList.add('dim');
+ });
+ return true;
+}
+
+let combo=1,curMult=1,spinWin=0,lastWinAmt=0,lastWinCells={},lastWinSyms=[],isCascading=false;
+function setMult(){
+ let mults=[1,2,3,5];curMult=mults[Math.min(combo-1,3)];
+ [1,2,3,5].forEach(function(m){document.getElementById('mult'+m).classList.toggle('on',m===curMult);});
+}
+function explodeWins(cb){
+ if(document.querySelector('.cell.winGlow .golden-bg'))playSnd('golden_card_flip');
+ document.querySelectorAll('.cell.winGlow').forEach(function(cell){
+  let r=cell.getBoundingClientRect(),w=document.querySelector('.wrap').getBoundingClientRect();
+  for(let i=0;i<3;i++){let sp=document.createElement('div');sp.className='spark';sp.innerText='✦';
+   sp.style.left=(r.left-w.left+r.width/2)+'px';sp.style.top=(r.top-w.top+r.height/2)+'px';
+   sp.style.setProperty('--dx',(Math.random()*110-55)+'px');sp.style.setProperty('--dy',(Math.random()*110-55)+'px');
+   document.querySelector('.wrap').appendChild(sp);setTimeout(function(){sp.remove();},850);}
+  let c=board[cell.dataset.reel][cell.dataset.row];
+  if(c.golden&&!c.wild)cell.classList.add('flipBack');else cell.classList.add('explode');
+ });
+ setTimeout(cb,560);
+}
+function refill(){
+ for(let reel=0;reel<5;reel++)for(let row=0;row<4;row++){
+  let c=board[reel][row];
+  if(lastWinCells[reel+'-'+row]){
+   if(c.golden&&!c.wild){c.wild=true;c.golden=false;c.isNew=false;c.fall=0;}
+   else{
+    let sym=pool[Math.floor(Math.random()*pool.length)];
+    board[reel][row]={s:sym,golden:(sym==='A'&&reel>0&&Math.random()<0.3),wild:false,isNew:true,fall:0};
+   }
+  }else{c.isNew=false;c.fall=0;}
+ }
+}
+
+function countUp(elId,from,to,dur,done){
+ let el=document.getElementById(elId),t0=Date.now();
+ let iv=setInterval(function(){
+  let k=Math.min(1,(Date.now()-t0)/dur);
+  el.innerText=fmt(from+(to-from)*k);
+  if(k>=1){clearInterval(iv);if(done)done();}
+ },40);
+}
+function cascadeStep(){
+ setMult();
+ if(!highlightWins()){
+  isCascading=false;combo=1;setMult();document.getElementById('comboLabel').style.display='none';
+  if(spinWin>0){let balFrom=bal;bal=Math.round((bal+spinWin)*100)/100;localStorage.setItem('pisoplay_balance',bal);countUp('balAmt',balFrom,bal,700);}
+  return;
+ }
+ let winFrom=spinWin;spinWin=Math.round((spinWin+lastWinAmt)*100)/100;countUp('winAmt',winFrom,spinWin,850);
+  voiceTimers.forEach(function(t){clearTimeout(t);});voiceTimers=[];playSnd('bg_win_card',.85);
+  let symFile={'A':'ace','K':'king','Q':'queen','J':'jack','♠':'spade','♥':'heart','♦':'diamond','♣':'club'};
+  let voiceSeq=lastWinSyms.map(function(sym){return symFile[sym];});
+  let winTimes=bet>0?lastWinAmt/bet:0;
+  if(lastWinSyms.length>=3&&winTimes>=1){
+   voiceSeq=[winTimes<=8?'nice':(winTimes<=15?'lucky':'wow')];
+  }
+  let multFile={2:'double',3:'triple',5:'five_times'}[curMult];
+  if(multFile)voiceSeq.push(multFile);
+  // C: sunod-sunod ang boses, hintayin matapos ang isa bago ang kasunod
+  // explode lang pag tapos na lahat ng boses, minimum 1500ms pa rin
+  let voiceStart=Date.now();
+  let playSeq=function(idx,done){
+   if(idx>=voiceSeq.length){done();return;}
+   try{
+    if(!voicePlayer)voicePlayer=new Audio();
+    let moved=false;
+    let next=function(){if(moved)return;moved=true;playSeq(idx+1,done);};
+    voicePlayer.onended=next;
+    voicePlayer.onerror=next;
+    voicePlayer.pause();voicePlayer.src='mp3_files/'+voiceSeq[idx]+'.mp3';voicePlayer.currentTime=0;voicePlayer.volume=1;
+    let pr=voicePlayer.play();if(pr&&pr.catch)pr.catch(next);
+    voiceTimers.push(setTimeout(next,2500)); // bantay: kung hindi mag-ended, tuloy pa rin
+   }catch(e){playSeq(idx+1,done);}
+  };
+  playSeq(0,function(){
+   let wait=Math.max(0,1500-(Date.now()-voiceStart))+200;
+   voiceTimers.push(setTimeout(function(){
+    explodeWins(function(){
+     refill();playSnd('reels',.7);render(true);combo++;
+     setTimeout(cascadeStep,700);
+    });
+   },wait));
+  });
+}
+function spin(){if(isCascading)return;if(bal<bet){document.getElementById('msg').innerText='Kulang ang balance mo.';return;}bal=Math.round((bal-bet)*100)/100;localStorage.setItem('pisoplay_balance',bal);ppTurnover(bet);ppBetDay(bet);document.getElementById('msg').innerText='';document.getElementById('winAmt').innerText='0.00';document.getElementById('comboLabel').style.display='none';showBal();combo=1;spinWin=0;isCascading=true;playSnd('spin');playSnd('reels',.8);genBoard();render(true);setTimeout(cascadeStep,700);}
+genBoard();render(false);showBal();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ let b=document.createElement('div');
+ b.innerText='GA2 v38';
+ b.style.cssText='position:fixed;bottom:4px;right:6px;font-size:10px;color:#888;z-index:9999;pointer-events:none';
+ document.body.appendChild(b);
+});
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+</html>

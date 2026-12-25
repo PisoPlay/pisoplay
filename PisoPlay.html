@@ -1,0 +1,733 @@
+<!-- PisoPlay lobby v16 - Color Game + Dice removed -->
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PisoPlay</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#0b1226;color:#fff;padding-bottom:70px}
+#rgScreen{position:fixed;inset:0;background:#0b1226;z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.rgBox{background:#111a3a;border:1px solid #ffc107;border-radius:16px;padding:20px;max-width:420px;width:100%;text-align:center}
+.rgLogo{font-size:30px;font-weight:900;font-style:italic}.rgLogo span{color:#ffc107}
+.rgSlogan{color:#9fb3ff;font-size:12px;margin-bottom:14px}
+.rgTitle{background:#ffc107;color:#000;font-weight:900;padding:9px;border-radius:8px;margin-bottom:14px}
+.rgText{text-align:left;font-size:13px;line-height:1.55;color:#e5eaff}.rgText p{margin-bottom:9px}
+.rgHonest{background:#0b1226;border:1px solid #2b3a7a;border-radius:10px;padding:11px;margin:12px 0;text-align:left;font-size:12.5px;line-height:1.5;color:#cbd5ff}
+.rgHonest b{color:#ffc107}
+.ageBadge{display:inline-block;border:2px solid #ef4444;color:#ef4444;font-weight:900;border-radius:50%;width:46px;height:46px;line-height:42px;margin:4px 0 12px}
+.enterBtn{width:100%;background:#ffc107;color:#000;border:none;padding:15px;border-radius:10px;font-weight:900;font-size:16px;margin-bottom:9px}
+.exitBtn{width:100%;background:transparent;color:#9fb3ff;border:1px solid #2b3a7a;padding:12px;border-radius:10px;font-weight:bold}
+header{position:sticky;top:0;z-index:10;background:#111a3a;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #223}
+.logo{font-size:22px;font-weight:900;font-style:italic}.logo span{color:#ffc107}
+.slogan{font-size:10px;color:#9fb3ff}
+.balanceBox{display:flex;align-items:center;background:#0b1226;border:1px solid #ffc107;border-radius:20px;padding:5px 6px 5px 12px;gap:8px}
+.balanceBox b{color:#ffc107;font-size:14px}
+.plus{background:#ffc107;color:#000;border:none;width:24px;height:24px;border-radius:50%;font-weight:900;font-size:16px}
+.banner{margin:12px;height:140px;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(135deg,#1e3a8a,#7c3aed)}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:20px}
+.slide.active{display:flex}.slide h2{font-size:26px;font-weight:900}.slide p{color:#ffe082;font-weight:bold}
+.dots{position:absolute;bottom:10px;left:0;right:0;text-align:center}
+.dot{display:inline-block;width:8px;height:8px;background:#ffffff66;border-radius:50%;margin:2px}
+.dot.active{background:#ffc107;width:18px;border-radius:10px}
+.cats{display:flex;gap:8px;padding:0 12px;overflow-x:auto}.cats::-webkit-scrollbar{display:none}
+.cat{background:#1a2450;color:#cbd5ff;border:1px solid #2b3a7a;padding:8px 16px;border-radius:20px;white-space:nowrap;font-weight:bold}
+.cat.active{background:#ffc107;color:#000;border-color:#ffc107}
+.sectionTitle{padding:16px 12px 8px;font-weight:900;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 12px}
+.card{background:#16204a;border-radius:12px;overflow:hidden;border:1px solid #26357a}
+.thumb{height:95px;display:flex;align-items:center;justify-content:center;font-size:48px}
+.g1{background:linear-gradient(135deg,#065f46,#10b981)}.g2{background:linear-gradient(135deg,#7c2d12,#f59e0b)}
+.g3{background:linear-gradient(135deg,#713f12,#eab308)}.g4{background:linear-gradient(135deg,#7f1d1d,#ef4444)}.g5{background:linear-gradient(135deg,#92400e,#facc15)}
+.cardInfo{padding:8px;text-align:center}.cardInfo b{font-size:12px;display:block;min-height:28px}
+.cardInfo small{color:#93a5e8;font-size:10px}
+.playBtn{margin-top:6px;width:100%;background:#ffc107;border:none;padding:7px;border-radius:8px;font-weight:900;color:#000}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#111a3a;border-top:1px solid #223;display:flex;z-index:10}
+.navItem{flex:1;text-align:center;padding:8px 0;font-size:11px;color:#9fb3ff}
+.navItem.active{color:#ffc107;font-weight:bold}.navItem div{font-size:20px}
+#gameScreen{display:none;position:fixed;inset:0;background:#0b1226;z-index:20;flex-direction:column}
+.gameHeader{background:#111a3a;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.backBtn{background:#ffc107;border:none;padding:8px 14px;border-radius:8px;font-weight:900}
+#gameContainer{flex:1;overflow-y:auto}
+.placeholder{height:100%;display:none;align-items:center;justify-content:center;text-align:center;color:#9fb3ff}
+#fg_game{display:none;background:#1a0b2e;color:#fff;text-align:center;overflow-x:hidden;min-height:100%}
+#pr_game{display:none;flex-direction:column;align-items:center;background:#111;color:#fff;padding:8px;min-height:100%}
+
+/* FORTUNE GEMS */
+
+#fg_game { margin: 0; background: #1a0b2e; color: #fff; font-family: Arial; text-align: center; overflow-x: hidden; }
+.fg_top { padding: 12px; background: #2d1245; }
+.fg_title { font-size: 26px; font-weight: 900; color: #ffd700; text-shadow: 0 0 10px #ffd700; }
+.fg_sub { font-size: 12px; color: #ff69b4; }
+.fg_wrap { display: flex; justify-content: center; gap: 8px; align-items: stretch; }
+.fg_board { width: 300px; height: 300px; margin: 14px 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; position: relative; }
+.fg_board .fg_card { animation: fg_dropIn 0.38s ease-out both; }
+@keyframes fg_dropIn {
+  0% { opacity: 0; transform: translateY(-45px) scale(0.9); }
+  60% { opacity: 1; transform: translateY(6px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.fg_mult-reel { width: 62px; background: #2d1245; border: 2px solid #ffd700; border-radius: 12px; margin: 14px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; }
+.fg_mult-reel .fg_val { font-size: 26px; font-weight: 900; color: #00ff88; }
+.fg_mult-reel .fg_val.fg_mult-drop { animation: fg_multDrop 0.5s ease-out; }
+@keyframes fg_multDrop {
+  0% { opacity: 0; transform: translateY(-28px) scale(0.8); }
+  60% { opacity: 1; transform: translateY(5px) scale(1.1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.fg_mult-reel .fg_val.fg_mult-pop { animation: fg_multPop 0.4s ease-out; }
+@keyframes fg_multPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.35); color: #ffe600; }
+  100% { transform: scale(1); }
+}
+.fg_card { background: #fff; border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 #aaa; overflow: hidden; position: relative; }
+.fg_card.fg_win { background: #ffe600; transform: scale(1.08); box-shadow: 0 0 18px #ffe600; }
+.fg_card.fg_golden { background: linear-gradient(145deg, #ffd700, #ffaa00, #fff200); border: 3px solid #fff; box-shadow: 0 0 22px #ffd700, 0 0 35px #ffaa00, inset 0 0 18px #fff; animation: fg_goldPulse 0.35s infinite alternate; transform: scale(1.05); z-index: 5; }
+@keyframes fg_goldPulse { from { box-shadow: 0 0 12px #ffd700, inset 0 0 10px #fff; } to { box-shadow: 0 0 28px #ffd700, 0 0 40px #ffaa00, inset 0 0 22px #fff; } }
+.fg_card.fg_gold-target { background: linear-gradient(145deg, #ffd700, #ffaa00); border: 4px solid #fff; box-shadow: 0 0 30px #ffd700, 0 0 50px #fff, inset 0 0 25px #fff; animation: fg_targetShake 0.12s infinite alternate; z-index: 10; }
+@keyframes fg_targetShake { from { transform: scale(1.05) rotate(-2deg); } to { transform: scale(1.12) rotate(2deg); } }
+.fg_card.fg_star-fg_fall { animation: fg_starFall 0.6s ease-out both; }
+@keyframes fg_starFall {
+  0% { transform: translateY(-80px) scale(0.5) rotate(-180deg); opacity: 0; }
+  60% { transform: translateY(5px) scale(1.2) rotate(10deg); opacity: 1; }
+  100% { transform: translateY(0) scale(1) rotate(0); opacity: 1; }
+}
+.fg_card.fg_gold-wild { background: linear-gradient(145deg, #ffd700, #ff1493); border: 3px solid #ffd700; box-shadow: 0 0 25px #ffd700, 0 0 40px #ff1493; animation: fg_goldWildGlow 0.5s infinite alternate; }
+@keyframes fg_goldWildGlow { from { box-shadow: 0 0 15px #ffd700; } to { box-shadow: 0 0 30px #ffd700, 0 0 45px #ff1493; } }
+.fg_letter { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #1a1a2e, #16213e); border: 3px solid #ffd700; border-radius: 12px; font-size: 44px; font-weight: 900; font-family: Georgia, serif; }
+.fg_letter-J { color: #00e5ff; }
+.fg_letter-Q { color: #ff69b4; }
+.fg_letter-K { color: #ffd700; }
+.fg_letter-A { color: #ff2d55; }
+.fg_gem-box { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #1a1a2e, #16213e); border: 3px solid #ffd700; border-radius: 12px; }
+.fg_gem { width: 58px; height: 58px; clip-path: polygon(50% 0%, 85% 30%, 100% 55%, 75% 100%, 25% 100%, 0% 55%, 15% 30%); position: relative; display: flex; align-items: center; justify-content: center; }
+.fg_gem::after { content: ''; position: absolute; top: 10px; left: 14px; width: 16px; height: 10px; background: rgba(255,255,255,0.9); border-radius: 50%; transform: rotate(-20deg); }
+.fg_gem-red { background: radial-gradient(circle at 30% 30%, #ff8a8a, #ff0000 45%, #8b0000); }
+.fg_gem-blue { background: radial-gradient(circle at 30% 30%, #8ad4ff, #007bff 45%, #003a8b); }
+.fg_gem-green { background: radial-gradient(circle at 30% 30%, #8affa8, #00c853 45%, #006400); }
+.fg_gem-diamond { background: radial-gradient(circle at 30% 30%, #fff, #aee2ff 45%, #0077b6); clip-path: polygon(50% 0%, 100% 30%, 85% 100%, 15% 100%, 0% 30%); }
+.fg_wild-box { width: 100%; height: 100%; background: radial-gradient(circle, #ff1493, #8b008b); display: flex; flex-direction: column; align-items: center; justify-content: center; border: 3px solid #ffd700; border-radius: 12px; box-shadow: 0 0 15px #ff1493; }
+.fg_wild-box .fg_star { font-size: 28px; line-height: 1; }
+.fg_wild-box .fg_txt { font-size: 18px; font-weight: 900; color: #ffd700; letter-spacing: 1px; text-shadow: 0 0 8px #ffd700; }
+.fg_wild-box.fg_gold { background: radial-gradient(circle, #ffd700, #ff1493, #8b008b); border: 3px solid #fff; box-shadow: 0 0 25px #ffd700, 0 0 35px #ff1493; }
+.fg_info { display: flex; justify-content: space-around; font-weight: 700; align-items: center; }
+.fg_free { color: #ff69b4; }
+.fg_mult { color: #00ff88; }
+.fg_gold-star-top { background: none; border: none; box-shadow: none; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
+.fg_gold-star-top .fg_star-icon { font-size: 32px; line-height: 1; transition: transform 0.3s, filter 0.3s; }
+#fg_game button { width: 90%; padding: 14px; margin: 10px; font-size: 20px; font-weight: 900; background: #ffd700; border: none; border-radius: 12px; }
+#fg_game button:disabled { opacity: 0.4; }
+#fg_msg { height: 22px; line-height: 22px; min-height: 22px; font-weight: 700; color: #ffe600; padding: 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+#fg_freeBanner { display:none; background:#ff1493; color:#fff; font-weight:900; font-size:14px; padding:6px; margin:0 10px; border-radius:8px; border:2px solid #ffd700; animation: fg_bigPulse 0.6s infinite alternate; }
+.fg_paytable { width: 90%; margin: 10px auto; background: #2d1245; border-radius: 12px; padding: 10px; text-align: left; }
+.fg_paytable h3 { margin: 0 0 8px; text-align: center; color: #ffd700; font-size: 16px; }
+.fg_paytable table { width: 100%; font-size: 14px; border-collapse: collapse; }
+.fg_paytable td { padding: 4px 6px; border-bottom: 1px solid #444; }
+.fg_paytable td:last-child { text-align: right; color: #00ff88; font-weight: 900; }
+#fg_bigWinOverlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:radial-gradient(circle, rgba(255,180,0,0.9), rgba(120,60,0,0.95)); z-index:1000; align-items:center; justify-content:center; flex-direction:column; overflow:hidden; }
+#fg_bigWinOverlay.fg_mega { background:radial-gradient(circle, rgba(255,0,150,0.92), rgba(80,0,120,0.95)); }
+#fg_bigWinOverlay.fg_super { background:radial-gradient(circle, rgba(255,30,30,0.95), rgba(120,0,0,0.97)); }
+.fg_bigwin-text { font-size:58px; font-weight:900; line-height:0.9; text-align:center; color:#fff; text-shadow: 0 4px 0 #b8860b, 0 0 20px #ffd700, 0 0 40px #ffaa00; -webkit-text-stroke: 2px #ffd700; animation: fg_bigPulse 0.6s infinite alternate; }
+#fg_bigWinOverlay.fg_mega .fg_bigwin-text { font-size:64px; text-shadow: 0 4px 0 #8b008b, 0 0 25px #ff69b4, 0 0 45px #ff1493; -webkit-text-stroke: 2px #ff69b4; }
+#fg_bigWinOverlay.fg_super .fg_bigwin-text { font-size:72px; text-shadow: 0 5px 0 #8b0000, 0 0 30px #ffd700, 0 0 60px #ff0000; -webkit-text-stroke: 2px #ffd700; }
+@keyframes fg_bigPulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+.fg_bigwin-amount { font-size:38px; font-weight:900; color:#fff; background:#a11d00; padding:6px 30px; border-radius:10px; border:2px solid #ffd700; margin-top:12px; min-width:220px; box-shadow:0 0 20px #ffd700; }
+#fg_bigWinOverlay.fg_mega .fg_bigwin-amount { background:#6a0080; border-color:#ff69b4; box-shadow:0 0 25px #ff69b4; font-size:44px; }
+#fg_bigWinOverlay.fg_super .fg_bigwin-amount { background:#8b0000; border-color:#ffd700; box-shadow:0 0 35px #ffd700; font-size:50px; }
+.fg_bigwin-sub { margin-top:14px; font-size:13px; color:#ffd700; font-weight:900; }
+.fg_bigwin-sub.fg_locked { color:#aaa; }
+.fg_bigwin-bar-wrap { width:220px; height:8px; background:rgba(0,0,0,0.5); border-radius:10px; margin-top:10px; overflow:hidden; }
+.fg_bigwin-bar { height:100%; width:0%; background:#ffd700; transition:width 0.1s linear; }
+.fg_coin { position:absolute; top:-40px; font-size:28px; animation: fg_fall linear infinite; }
+@keyframes fg_fall { to { transform: translateY(110vh) rotate(360deg); } }
+.fg_stats { font-size:11px; color:#aaa; margin-top:2px; }
+.fg_stats span { color:#ffd700; font-weight:900; }
+#fg_freeOverlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:radial-gradient(circle, rgba(255,20,147,0.92), rgba(80,0,100,0.96)); z-index:1001; align-items:center; justify-content:center; flex-direction:column; overflow:hidden; }
+#fg_freeOverlay.fg_big8 { background:radial-gradient(circle, rgba(255,215,0,0.95), rgba(180,80,0,0.96)); }
+#fg_freeOverlay.fg_retrigger { background:radial-gradient(circle, rgba(0,200,100,0.92), rgba(0,80,60,0.96)); }
+.fg_free-wilds { font-size:44px; letter-spacing:6px; animation: fg_bigPulse 0.5s infinite alternate; }
+.fg_free-title { font-size:52px; font-weight:900; line-height:0.9; color:#fff; text-shadow:0 4px 0 #8b008b, 0 0 25px #ff69b4; -webkit-text-stroke:2px #ffd700; animation: fg_bigPulse 0.5s infinite alternate; text-align:center; }
+#fg_freeOverlay.fg_big8 .fg_free-title { font-size:56px; text-shadow:0 4px 0 #8b0000, 0 0 30px #ffd700; }
+#fg_freeOverlay.fg_retrigger .fg_free-title { font-size:46px; text-shadow:0 4px 0 #006400, 0 0 25px #00ff88; }
+.fg_free-count { font-size:34px; font-weight:900; color:#fff; background:#8b008b; padding:8px 26px; border-radius:12px; border:2px solid #ffd700; margin-top:12px; box-shadow:0 0 20px #ffd700; }
+#fg_freeOverlay.fg_big8 .fg_free-count { background:#b8860b; font-size:38px; }
+#fg_freeOverlay.fg_retrigger .fg_free-count { background:#006400; font-size:32px; }
+.fg_free-mult { margin-top:10px; font-size:18px; font-weight:900; color:#ffd700; }
+#fg_freeSummaryOverlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:radial-gradient(circle, rgba(255,215,0,0.95), rgba(120,60,0,0.97)); z-index:1002; align-items:center; justify-content:center; flex-direction:column; overflow:hidden; }
+.fg_summary-title { font-size:32px; font-weight:900; color:#fff; text-shadow:0 3px 0 #8b0000, 0 0 20px #ffd700; text-align:center; line-height:1.1; }
+.fg_summary-label { margin-top:14px; font-size:16px; font-weight:900; color:#fff; background:#8b008b; padding:6px 20px; border-radius:20px; border:2px solid #ffd700; }
+.fg_summary-amount { font-size:48px; font-weight:900; color:#fff; background:#a11d00; padding:8px 30px; border-radius:12px; border:3px solid #ffd700; margin-top:12px; min-width:230px; box-shadow:0 0 25px #ffd700; }
+.fg_summary-sub { margin-top:10px; font-size:13px; color:#ffe600; font-weight:900; }
+.fg_falling-star-board { position:absolute; top:-20px; left:50%; transform:translateX(-50%); font-size:30px; z-index:20; animation: fg_fallStarBoard 0.7s ease-in forwards; pointer-events:none; }
+@keyframes fg_fallStarBoard { 0% { top:-20px; opacity:0; transform:translateX(-50%) scale(0.5) rotate(-90deg); } 30% { opacity:1; } 100% { top:50%; opacity:0; transform:translateX(-50%) scale(1.4) rotate(90deg); } }
+.fg_gold-flash { position:absolute; top:0; left:0; width:100%; height:100%; background:radial-gradient(circle, rgba(255,215,0,0.9), rgba(255,255,255,0.6)); border-radius:12px; animation: fg_goldFlash 0.4s ease-out forwards; pointer-events:none; z-index:15; }
+@keyframes fg_goldFlash { 0% { opacity:0; } 30% { opacity:1; } 100% { opacity:0; } }
+
+/* PINOY ROLETA */
+
+  #pr_game { height:100%; overflow:hidden; }
+  #pr_game { background:#111; color:#fff; height:100dvh; display:flex; flex-direction:column; align-items:center; padding:8px; }
+  #pr_game h1 { font-size:22px; letter-spacing:2px; line-height:1; }
+  #pr_result { font-size:15px; font-weight:bold; min-height:20px; margin:4px 0 6px; color:#FFD700; text-align:center; }
+  .pr_wheel-wrap { position:relative; width:215px; height:215px; flex-shrink:0; }
+  .pr_pointer { position:absolute; top:-8px; left:50%; transform:translateX(-50%); width:0; height:0; z-index:10;
+    border-left:13px solid transparent; border-right:13px solid transparent; border-top:22px solid #FFD700; }
+  #pr_game canvas { width:215px; height:215px; border-radius:50%; border:6px solid #FFD700; box-shadow:0 0 20px rgba(255,215,0,.5); background:#222; }
+  .pr_spin-row { display:flex; margin-top:8px; align-items:center; justify-content:center; height:44px; }
+  #pr_spinBtn { padding:9px 55px; font-size:18px; font-weight:bold;
+    background:linear-gradient(180deg,#FFD700,#FF8C00); color:#000; border:none; border-radius:50px; box-shadow:0 4px 0 #B8860B; }
+  #pr_spinBtn:active { transform:translateY(3px); box-shadow:0 1px 0 #B8860B; }
+  #pr_speedBtn { display:none; padding:9px 35px; font-size:16px; font-weight:bold;
+    background:#333; color:#fff; border:2px solid #666; border-radius:50px; }
+  #pr_speedBtn.pr_level1 { background:#FF8C00; color:#000; border-color:#FFD700; }
+  #pr_speedBtn.pr_level2 { background:#FF0000; color:#fff; border-color:#FFD700; box-shadow:0 0 12px #FF0000; }
+  #pr_game button:disabled { opacity:.5; }
+  .pr_bet-box { width:100%; max-width:360px; margin-top:6px; background:#1c1c1c; border:2px solid #333; border-radius:12px; padding:8px; }
+  .pr_info { display:flex; justify-content:space-between; font-weight:bold; font-size:14px; margin-bottom:4px; }
+  .pr_info span { color:#FFD700; }
+  .pr_label { font-size:11px; font-weight:bold; color:#aaa; margin:3px 0; letter-spacing:1px; }
+  .pr_numbers,.pr_colors { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; }
+  .pr_num-btn { height:38px; border:2px solid #fff; border-radius:9px; color:#fff;
+    font-size:16px; font-weight:bold; text-shadow:0 1px 3px #000; }
+  .pr_color-btn { height:30px; border:2px solid #fff; border-radius:8px; color:#fff;
+    font-size:11px; font-weight:bold; text-shadow:0 1px 3px #000; }
+  .pr_num-btn small,.pr_color-btn small { display:block; font-size:10px; color:#FFD700; min-height:11px; line-height:1; }
+  .pr_has-bet { border-color:#FFD700 !important; box-shadow:0 0 9px #FFD700; }
+  .pr_winner { border:3px solid #FFD700 !important; animation:pr_winnerPulse 0.6s infinite alternate; position:relative; z-index:2; }
+  @keyframes pr_winnerPulse {
+    from { box-shadow:0 0 5px #FFD700; transform:scale(1); }
+    to { box-shadow:0 0 22px #FFD700, 0 0 35px #FF8C00; transform:scale(1.12); }
+  }
+  .pr_chips { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; margin-top:7px; }
+  .pr_chip { height:36px; border-radius:50%; border:3px dashed #fff; background:#333; color:#fff; font-weight:bold; font-size:12px; }
+  .pr_chip.pr_selected { background:#FFD700; color:#000; border-color:#000; box-shadow:0 0 10px #FFD700; transform:scale(1.08); }
+  #pr_clearBtn { width:100%; margin-top:7px; padding:8px; font-size:14px; font-weight:bold;
+    background:#c62828; color:#fff; border:none; border-radius:9px; }
+
+.authModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1500;align-items:center;justify-content:center;padding:16px}
+.authModal.show{display:flex}
+.authBox{background:#111a3a;border:1px solid #ffc107;border-radius:16px;padding:20px;max-width:400px;width:100%;max-height:90vh;overflow-y:auto}
+.authBox h2{color:#ffc107;text-align:center;margin-bottom:6px}
+.modalBack{position:absolute;left:14px;top:14px;background:#1a2450;color:#ffc107;border:1px solid #ffc107;border-radius:9px;width:38px;height:38px;font-size:18px;font-weight:900;z-index:2}
+.authBox{position:relative}
+.authBox p{color:#9fb3ff;font-size:12px;text-align:center;margin-bottom:12px}
+.authBox input{width:100%;padding:13px;margin:6px 0;border-radius:9px;border:1px solid #2b3a7a;background:#0b1226;color:#fff;font-size:15px}
+.authBtn{width:100%;background:#ffc107;color:#000;border:none;padding:14px;border-radius:10px;font-weight:900;font-size:15px;margin-top:8px}
+.authLink{width:100%;background:transparent;color:#9fb3ff;border:none;padding:11px;font-weight:bold}
+#userBar{display:none;align-items:center;gap:6px;padding:8px 10px;background:#0d1736;border-bottom:1px solid #223;font-size:13px;flex-wrap:nowrap;overflow-x:auto}
+#userBar b{color:#ffc107}
+#userBar button{background:#1a2450;color:#fff;border:1px solid #2b3a7a;border-radius:16px;padding:6px 10px;font-weight:bold;white-space:nowrap;font-size:12px;flex-shrink:0}
+#userBar>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100px;flex-shrink:1}
+#adminBtn{display:none;background:#ef4444!important;border-color:#ef4444!important}
+.acctRow{border:1px solid #2b3a7a;border-radius:10px;padding:10px;margin:8px 0;font-size:13px;text-align:left}
+.acctRow button{background:#1a2450;color:#fff;border:1px solid #2b3a7a;border-radius:7px;padding:6px 9px;margin:4px 3px 0 0;font-weight:bold}
+.depGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.depGrid button{background:#1a2450;color:#ffc107;border:1px solid #ffc107;border-radius:10px;padding:14px 0;font-weight:900}
+
+.histRow{display:flex;justify-content:space-between;border-bottom:1px solid #223;padding:8px 2px;font-size:13px;text-align:left}
+.histRow small{color:#9fb3ff;display:block}
+.profStat{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #223;font-size:14px;text-align:left}
+.profStat b{color:#ffc107}
+</style>
+</head>
+<body>
+
+<div id="rgScreen"><div class="rgBox">
+<div class="rgLogo">PISO<span>PLAY</span></div><div class="rgSlogan">Piso lang, Panalo na!</div>
+<div class="ageBadge">21+</div><div class="rgTitle">⚠️ PAALALA BAGO MAGLARO</div>
+<div class="rgText">
+<p><b>1.</b> 21 taong gulang pataas lang ang dapat maglaro. Bawal sa menor de edad.</p>
+<p><b>2.</b> Libangan lang ito, hindi paraan para kumita o mabawi ang talo.</p>
+<p><b>3.</b> Walang kasiguraduhan na mananalo ka. Posibleng matalo ang itinaya mo.</p>
+<p><b>4.</b> Maglaro lang ng perang kaya mong mawala. Huwag mangutang o gamitin ang pang-gastos sa bahay.</p>
+<p><b>5.</b> Kung hindi mo na makontrol, tumigil muna at humingi ng tulong.</p></div>
+<div class="rgHonest"><b>Maging honest kami sa'yo:</b><br>Ang PisoPlay ay hindi pa lisensyado ng PAGCOR. Huwag magdeposito ng totoong pera hangga't walang opisyal na anunsyo.<br><br>Hindi namin dadayain ang resulta at ipapakita namin ang payout ng bawat laro. Pero kahit patas ang laro, lamang pa rin sa katagalan ang house.</div>
+<button class="enterBtn" onclick="document.getElementById('rgScreen').style.display='none';try{enterLobby();}catch(e){}">21+ AKO, NAIINTINDIHAN KO</button>
+<button class="exitBtn" onclick="exitApp()">LUMABAS</button>
+</div></div>
+<script>
+// Maagang enter function: gumagana kahit hindi pa naglo-load ang script sa baba
+function enterLobby(){
+ try{sessionStorage.setItem('pisoplay_rg_seen','1');}catch(e){}
+ document.getElementById('rgScreen').style.display='none';
+ if(typeof currentScreen!=='undefined')currentScreen=1;
+}
+</script>
+<div style="position:fixed;bottom:86px;right:8px;font-size:12px;font-weight:900;color:#ffc107;background:rgba(0,0,0,.7);padding:3px 8px;border-radius:8px;z-index:99999;pointer-events:none">lobby v16</div>
+<div id="lobby">
+
+<header><div><div class="logo">PISO<span>PLAY</span></div><div class="slogan">Piso lang, Panalo na!</div></div>
+<div class="balanceBox"><span>₱</span><b id="balance">1,000.00</b><button class="plus" onclick="topUp()">+</button></div></header>
+<div id="userBar"><span>👤 <b id="userNick"></b></span><button id="adminBtn" onclick="openAdmin()">🛡️ Admin Panel</button><button onclick="openDeposit()">Deposit</button><button onclick="logout()" style="margin-left:auto">Logout</button></div>
+<div class="banner">
+<div class="slide active"><h2>GOLDEN ACE</h2><p>₱1 lang, pwede nang manalo!</p></div>
+<div class="slide"><h2>PINOY ROLETA</h2><p>Color x16!</p></div>
+<div class="slide"><h2>FORTUNE GEMS</h2><p>Scatter pa more!</p></div>
+<div class="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div></div>
+<div class="cats">
+<button class="cat active" onclick="filterGames('all',this)">🔥 All</button>
+<button class="cat" onclick="filterGames('slots',this)">🎰 Slots</button>
+<button class="cat" onclick="filterGames('table',this)">🎡 Table Games</button>
+<button class="cat" onclick="filterGames('new',this)">✨ New</button></div>
+<div class="sectionTitle">🎮 Mga Laro</div><div class="grid" id="gamesGrid"></div>
+</div>
+
+<div class="authModal" id="authModal"><div class="authBox">
+<h2 id="authTitle">Mag-sign in</h2>
+<p id="authSub">Nickname at password lang. Libre ito, pang-test pa lang ang account.</p>
+<input id="authNick" placeholder="Nickname" maxlength="20" autocomplete="off">
+<input id="authPass" type="password" placeholder="Password">
+<input id="authPass2" type="password" placeholder="Ulitin ang password" style="display:none">
+<button class="authBtn" id="authMainBtn" onclick="submitAuth()">SIGN IN</button>
+<button class="authLink" id="authSwitch" onclick="switchAuth()">Wala ka pang account? Mag-register</button>
+<button class="authLink" onclick="closeAuth()">Isara</button>
+</div></div>
+<div class="authModal" id="depositModal"><div class="authBox">
+<h2>Deposit</h2><p>Kunwaring deposit muna ito habang naka-A tayo. Walang totoong pera.</p>
+<div class="depGrid">
+<button onclick="doDeposit(50)">₱50</button><button onclick="doDeposit(100)">₱100</button><button onclick="doDeposit(200)">₱200</button>
+<button onclick="doDeposit(500)">₱500</button><button onclick="doDeposit(1000)">₱1,000</button><button onclick="doDeposit(5000)">₱5,000</button>
+</div>
+<button class="authLink" onclick="document.getElementById('depositModal').classList.remove('show')">Isara</button>
+</div></div>
+<div class="authModal" id="adminModal"><div class="authBox">
+<button class="modalBack" onclick="document.getElementById('adminModal').classList.remove('show')">◀</button><h2>🛡️ Admin Panel</h2><p id="adminTotals"></p>
+<div id="adminList"></div>
+<button class="authLink" onclick="document.getElementById('adminModal').classList.remove('show')">Isara</button>
+</div></div>
+
+<div class="authModal" id="withdrawModal"><div class="authBox">
+<h2>Withdraw</h2><p>Kunwaring withdraw muna ito habang naka-A tayo. Walang totoong pera.</p>
+<div class="depGrid">
+<button onclick="doWithdraw(50)">₱50</button><button onclick="doWithdraw(100)">₱100</button><button onclick="doWithdraw(200)">₱200</button>
+<button onclick="doWithdraw(500)">₱500</button><button onclick="doWithdraw(1000)">₱1,000</button><button onclick="doWithdraw(5000)">₱5,000</button>
+</div>
+<button class="authLink" onclick="document.getElementById('withdrawModal').classList.remove('show')">Isara</button>
+</div></div>
+<div class="authModal" id="profileModal"><div class="authBox">
+<button class="modalBack" onclick="document.getElementById('profileModal').classList.remove('show')">◀</button><h2>👤 Profile</h2>
+<div id="profileStats"></div>
+<button class="authLink" onclick="document.getElementById('profileModal').classList.remove('show')">Isara</button>
+</div></div>
+
+<div class="authModal" id="adminHistModal"><div class="authBox">
+<h2 id="adminHistTitle">History</h2>
+<div id="adminHistStats"></div>
+<h3 style="color:#ffc107;margin:16px 0 4px;text-align:left">Deposit / Withdraw History</h3>
+<div id="adminHistList"></div>
+<button class="authLink" onclick="document.getElementById('adminHistModal').classList.remove('show')">Isara</button>
+</div></div>
+
+<div class="authModal" id="walletModal"><div class="authBox">
+<button class="modalBack" onclick="document.getElementById('walletModal').classList.remove('show')">◀</button><h2>👛 Wallet</h2>
+<div id="walletStats"></div>
+<div style="display:flex;gap:8px;margin-top:12px">
+<button class="authBtn" style="margin:0" onclick="document.getElementById('walletModal').classList.remove('show');openDeposit()">Deposit</button>
+<button class="authBtn" style="margin:0;background:#1a2450;color:#ffc107;border:1px solid #ffc107" onclick="document.getElementById('walletModal').classList.remove('show');openWithdraw()">Withdraw</button>
+</div>
+<h3 style="color:#ffc107;margin:16px 0 4px;text-align:left">Deposit / Withdraw History</h3>
+<div id="walletHistoryList"></div>
+<button class="authLink" onclick="document.getElementById('walletModal').classList.remove('show')">Isara</button>
+</div></div>
+<div class="authModal" id="promoModal"><div class="authBox">
+<button class="modalBack" onclick="document.getElementById('promoModal').classList.remove('show')">◀</button><h2>🎁 Promo</h2><p>Cashback at rebate ng laro mo kahapon. Araw-araw 10am.</p>
+<div id="promoStats"></div>
+<button class="authBtn" id="promoClaimBtn" onclick="claimPromo()">CLAIM</button>
+<p style="margin-top:10px;text-align:left">Talo kahapon: cashback 5% ng talo + rebate 2% ng total taya.<br>Panalo kahapon: cashback 1.5% ng cashin + rebate 1% ng total taya.<br>Pag na-claim, may x2 turnover. Pag hindi na-claim at may bagong dumating kinabukasan 10am, expired na ang luma.</p>
+<button class="authLink" onclick="document.getElementById('promoModal').classList.remove('show')">Isara</button>
+</div></div>
+<nav class="bottomNav">
+<div class="navItem active"><div>🏠</div>Home</div>
+<div class="navItem" onclick="openPromo()"><div>🎁</div>Promo</div>
+<div class="navItem" onclick="openWallet()"><div>👛</div>Wallet</div>
+<div class="navItem" onclick="openProfile()"><div>👤</div>Profile</div></nav>
+
+<script>
+
+let currentScreen=1;
+let currentGame='';
+function phoneBack(){
+ if(false){
+  if(currentGame==='pinoy_roleta' && typeof pr_spinning!=='undefined' && pr_spinning){
+   alert('Hintayin munang tumigil ang roleta'); return 3;
+  }
+  if(currentGame==='fortune_gems'){
+   if(typeof fg_free!=='undefined' && fg_free>0){
+    alert('May free spins ka pa! Tapusin muna bago lumabas.'); return 3;
+   }
+   if((typeof fg_isSpinning!=='undefined' && fg_isSpinning) || (typeof fg_isAnimating!=='undefined' && fg_isAnimating)){
+    alert('Hintayin munang matapos ang spin'); return 3;
+   }
+   if(typeof fg_autoOn!=='undefined' && fg_autoOn){ fg_toggleAuto(); }
+  }
+  forceCloseGame(); return 2;
+ }
+ return 1;
+}
+try{if(sessionStorage.getItem('pisoplay_rg_seen')==='1'){document.getElementById('rgScreen').style.display='none';}}catch(e){}
+function exitApp(){document.getElementById('rgScreen').innerHTML='<div style="text-align:center;padding:20px"><h2>Salamat sa pagbisita</h2><br><p style="color:#9fb3ff">Isara na lang ang app kung ayaw mo maglaro.</p></div>';}
+let balance=0;
+// ===== ACCOUNT (A: nickname + password, local lang) =====
+function ppHash(str){let h=5381;for(let i=0;i<str.length;i++){h=((h<<5)+h+str.charCodeAt(i))>>>0;}return h.toString(36);}
+function getAccounts(){try{return JSON.parse(localStorage.getItem('pisoplay_accounts'))||{};}catch(e){return {};}}
+function saveAccounts(a){localStorage.setItem('pisoplay_accounts',JSON.stringify(a));}
+function acctCheck(nick,acct){return ppHash(nick+'|'+acct.balance+'|'+acct.balBet+'|'+acct.balWin+'|pisoplay');}
+function currentUser(){return localStorage.getItem('pisoplay_session')||'';}
+function syncFromGames(){
+ // pagbalik galing laro, isave ang active balance/balancer sa account
+ let nick=currentUser(); if(!nick)return;
+ let a=getAccounts(); if(!a[nick])return;
+ let b=parseFloat(localStorage.getItem('pisoplay_balance'));
+ if(!isNaN(b))a[nick].balance=Math.round(b*100)/100;
+ a[nick].balBet=parseFloat(localStorage.getItem('pisoplay_balBetUnits'))||0;
+ a[nick].balWin=parseFloat(localStorage.getItem('pisoplay_balWinUnits'))||0;
+ a[nick].turnoverLeft=parseFloat(localStorage.getItem('pisoplay_turnoverLeft'))||0;
+ if(a[nick].balance<=0){a[nick].turnoverLeft=0;localStorage.setItem('pisoplay_turnoverLeft',0);}
+ a[nick].check=acctCheck(nick,a[nick]);
+ saveAccounts(a);
+}
+function loadAccountToActive(nick){
+ let a=getAccounts(); let acct=a[nick]; if(!acct)return;
+ if(acct.check&&acct.check!==acctCheck(nick,acct)){
+  alert('⚠️ May ginalaw sa account data. Ni-reset ang balance at balancer para sa seguridad.');
+  acct.balance=0;acct.balBet=0;acct.balWin=0;acct.turnoverLeft=0;acct.check=acctCheck(nick,acct);saveAccounts(a);
+ }
+ balance=acct.balance||0;
+ localStorage.setItem('pisoplay_balance',balance);
+ localStorage.setItem('pisoplay_balBetUnits',acct.balBet||0);
+ localStorage.setItem('pisoplay_balWinUnits',acct.balWin||0);
+ localStorage.setItem('pisoplay_turnoverLeft',acct.turnoverLeft||0);
+}
+let authMode='login';
+function openAuth(mode){authMode=mode||'login';renderAuth();document.getElementById('authModal').classList.add('show');}
+function closeAuth(){document.getElementById('authModal').classList.remove('show');}
+function switchAuth(){authMode=(authMode==='login')?'register':'login';renderAuth();}
+function renderAuth(){
+ let reg=authMode==='register';
+ document.getElementById('authTitle').innerText=reg?'Mag-register':'Mag-sign in';
+ document.getElementById('authPass2').style.display=reg?'block':'none';
+ document.getElementById('authMainBtn').innerText=reg?'REGISTER':'SIGN IN';
+ document.getElementById('authSwitch').innerText=reg?'May account ka na? Mag-sign in':'Wala ka pang account? Mag-register';
+}
+function submitAuth(){
+ let nick=document.getElementById('authNick').value.trim();
+ let pass=document.getElementById('authPass').value;
+ if(nick.length<3){alert('Nickname ay dapat 3 characters pataas.');return;}
+ if(pass.length<4){alert('Password ay dapat 4 characters pataas.');return;}
+ let a=getAccounts(); let key=nick.toLowerCase();
+ if(authMode==='register'){
+  if(a[key]){alert('May gumagamit na ng nickname na yan.');return;}
+  if(pass!==document.getElementById('authPass2').value){alert('Hindi magkatugma ang password.');return;}
+  a[key]={nick:nick,pass:ppHash(key+'|'+pass),balance:0,balBet:0,balWin:0,admin:(key==='admin'),history:[],turnoverLeft:0};
+  a[key].check=acctCheck(key,a[key]); saveAccounts(a);
+  alert(key==='admin'?'Admin account nagawa. Ikaw ang may-ari ng platform.':'Account nagawa! Mag-deposit ka muna ng kunwaring balance.');
+ }else{
+  if(!a[key]||a[key].pass!==ppHash(key+'|'+pass)){alert('Mali ang nickname o password.');return;}
+ }
+ localStorage.setItem('pisoplay_session',key);
+ loadAccountToActive(key);
+ closeAuth(); refreshUserUI(); saveBalance();
+}
+function logout(){
+ syncFromGames();
+ localStorage.removeItem('pisoplay_session');
+ balance=0; refreshUserUI(); saveBalance();
+ alert('Naka-logout ka na. Guest mode ka ulit.');
+}
+function refreshUserUI(){
+ let nick=currentUser(); let a=getAccounts();
+ let bar=document.getElementById('userBar');
+ if(nick&&a[nick]){
+  bar.style.display='flex';
+  document.getElementById('userNick').innerText=a[nick].nick;
+  document.getElementById('adminBtn').style.display=a[nick].admin?'block':'none';
+ }else bar.style.display='none';
+}
+function requireLogin(){
+ if(currentUser())return true;
+ openAuth('login');
+ return false;
+}
+function openDeposit(){if(!requireLogin())return;document.getElementById('depositModal').classList.add('show');}
+function doDeposit(amount){
+ promoTrack('cashin',amount,balance); loyaltyTrack('dep',amount);
+ balance=Math.round((balance+amount)*100)/100;
+ localStorage.setItem('pisoplay_balance',balance);
+ let tl=(parseFloat(localStorage.getItem('pisoplay_turnoverLeft'))||0)+amount*2;
+ localStorage.setItem('pisoplay_turnoverLeft',tl);
+ syncFromGames(); addHistory('deposit',amount); saveBalance();
+ document.getElementById('depositModal').classList.remove('show');
+ alert('Nag-deposit ka ng ₱'+amount+' (kunwari lang).\nTurnover na kailangang itaya bago makapag-withdraw: ₱'+tl.toFixed(2));
+}
+
+function addHistory(type,amount){
+ let nick=currentUser(); if(!nick)return;
+ let a=getAccounts(); if(!a[nick])return;
+ if(!a[nick].history)a[nick].history=[];
+ a[nick].history.unshift({type:type,amount:amount,balance:balance,time:new Date().toLocaleString('en-PH')});
+ if(a[nick].history.length>100)a[nick].history=a[nick].history.slice(0,100);
+ saveAccounts(a);
+}
+function openWithdraw(){if(!requireLogin())return;document.getElementById('withdrawModal').classList.add('show');}
+function doWithdraw(amount){
+ let tl=parseFloat(localStorage.getItem('pisoplay_turnoverLeft'))||0;
+ if(tl>0){alert('Hindi ka pa makakapag-withdraw.\nKailangan mo pang makapagtaya ng ₱'+tl.toFixed(2)+' (turnover x2 ng deposit mo).');return;}
+ if(balance<amount){alert('Kulang ang balance mo. ₱'+balance.toFixed(2)+' lang ang meron ka.');return;}
+ promoTrack('cashout',amount,balance); loyaltyTrack('wd',amount);
+ balance=Math.round((balance-amount)*100)/100;
+ localStorage.setItem('pisoplay_balance',balance);
+ syncFromGames(); addHistory('withdraw',amount); saveBalance();
+ document.getElementById('withdrawModal').classList.remove('show');
+ alert('Nag-withdraw ka ng ₱'+amount+' (kunwari lang).');
+}
+
+// ===== LOYALTY: 30-day pool + 10 free spins sa day 31 =====
+function loyaltyOf(ac){
+ if(!ac.loyalty)ac.loyalty={start:promoDateStr(new Date()),dep:0,wd:0,charges:0,freeSpins:0,pool:0,rewarded:false};
+ return ac.loyalty;
+}
+function loyaltyDay(L){
+ let a=new Date(L.start+'T00:00:00'),b=new Date();b.setHours(0,0,0,0);
+ return Math.floor((b-a)/86400000)+1;
+}
+function loyaltyPoolCalc(ac){
+ let L=loyaltyOf(ac);
+ // lamang ng platform = deposit - withdraw - balance ng player - charges
+ let charges=Math.round(L.dep*0.03*100)/100; // 3% ng cashin, kita ng platform
+ let pool=(L.dep-L.wd-(ac.balance||0)-charges);
+ return Math.max(0,Math.round(pool*100)/100);
+}
+function loyaltyTrack(kind,amount){
+ let nick=currentUser();if(!nick)return;
+ let a=getAccounts();if(!a[nick])return;
+ let L=loyaltyOf(a[nick]);L[kind]=Math.round((L[kind]+amount)*100)/100;
+ saveAccounts(a);
+}
+function loyaltyCheck(){
+ let nick=currentUser();if(!nick)return;
+ let a=getAccounts();let ac=a[nick];if(!ac)return;
+ let L=loyaltyOf(ac);
+ if(loyaltyDay(L)>=31&&!L.rewarded){
+  L.pool=loyaltyPoolCalc(ac);L.freeSpins=10;L.rewarded=true;saveAccounts(a);
+  localStorage.setItem('pisoplay_loyaltyFreeSpins',10);
+  localStorage.setItem('pisoplay_loyaltyPool',L.pool);
+  alert('🎁 LOYALTY REWARD!\n\nSalamat sa 30 days mo sa PisoPlay!\nMay 10 FREE SPINS ka, bet ₱1.\nMauuna itong gamitin bago ang balance mo.');
+ }
+}
+
+// ===== PROMO: cashback + rebate, araw-araw 10am =====
+function promoDateStr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function promoTrack(kind,amount,balBefore){
+ let nick=currentUser(); if(!nick)return;
+ let a=getAccounts(); if(!a[nick])return;
+ if(!a[nick].promoDays)a[nick].promoDays={};
+ let today=promoDateStr(new Date());
+ if(!a[nick].promoDays[today])a[nick].promoDays[today]={cashin:0,cashout:0,startBal:balBefore};
+ a[nick].promoDays[today][kind]=Math.round((a[nick].promoDays[today][kind]+amount)*100)/100;
+ saveAccounts(a);
+}
+function promoEnsure(){
+ let nick=currentUser(); if(!nick)return null;
+ let now=new Date();
+ let y=new Date(now); y.setDate(y.getDate()-1);
+ let yStr=promoDateStr(y), tStr=promoDateStr(now);
+ let a=getAccounts(); let ac=a[nick]; if(!ac)return null;
+ if(now.getHours()<10)return ac.promoClaim||null;
+ if(ac.promoClaim&&ac.promoClaim.forDate===yStr)return ac.promoClaim;
+ // bagong araw 10am: palitan ang luma kahit hindi na-claim (expired na yun)
+ let day=(ac.promoDays&&ac.promoDays[yStr])||{cashin:0,cashout:0,startBal:balance};
+ let today=(ac.promoDays&&ac.promoDays[tStr])||{cashin:0,cashout:0};
+ let bet=parseFloat(localStorage.getItem('pisoplay_betDay_'+nick+'_'+yStr))||0;
+ let endBal=Math.round((balance-today.cashin+today.cashout)*100)/100;
+ let loss=Math.round(((day.startBal+day.cashin)-(day.cashout+endBal))*100)/100;
+ let cashback,rebate,talo=loss>0;
+ if(talo){cashback=loss*0.05;rebate=bet*0.02;}
+ else{cashback=day.cashin*0.015;rebate=bet*0.01;}
+ cashback=Math.round(cashback*100)/100; rebate=Math.round(rebate*100)/100;
+ ac.promoClaim={forDate:yStr,talo:talo,cashin:day.cashin,cashout:day.cashout,startBal:day.startBal,endBal:endBal,loss:talo?loss:0,bet:bet,cashback:cashback,rebate:rebate,total:Math.round((cashback+rebate)*100)/100,claimed:false};
+ saveAccounts(a);
+ return ac.promoClaim;
+}
+function openPromo(){
+ if(!requireLogin())return;
+ syncFromGames();
+ let c=promoEnsure(); loyaltyCheck();
+ let now=new Date();
+ let html='',btn=document.getElementById('promoClaimBtn');
+ if(now.getHours()<10){
+  html='<p style="text-align:left">Wala pang bagong cashback. Bumalik ka mamayang <b>10:00 AM</b>, doon lalabas ang cashback at rebate ng laro mo kahapon.</p>';
+  btn.disabled=true;btn.style.opacity=.4;btn.innerText='WALA PA, 10AM PA';
+ }else if(!c||c.total<=0){
+  html='<p style="text-align:left">Wala kang cashback o rebate para kahapon. Maglaro ka ngayon, bukas 10am may makukuha ka.</p>';
+  btn.disabled=true;btn.style.opacity=.4;btn.innerText='WALANG I-CLAIM';
+ }else{
+  html='<div class="profStat"><span>Para sa araw</span><b>'+c.forDate+'</b></div>'+
+  '<div class="profStat"><span>Resulta kahapon</span><b>'+(c.talo?'Talo ₱'+c.loss.toFixed(2):'Panalo')+'</b></div>'+
+  '<div class="profStat"><span>Cashin kahapon</span><b>₱'+c.cashin.toFixed(2)+'</b></div>'+
+  '<div class="profStat"><span>Total taya kahapon</span><b>₱'+c.bet.toFixed(2)+'</b></div>'+
+  '<div class="profStat"><span>Cashback ('+(c.talo?'5% ng talo':'1.5% ng cashin')+')</span><b>₱'+c.cashback.toFixed(2)+'</b></div>'+
+  '<div class="profStat"><span>Rebate ('+(c.talo?'2%':'1%')+' ng total taya)</span><b>₱'+c.rebate.toFixed(2)+'</b></div>'+
+  '<div class="profStat"><span>Total</span><b>₱'+c.total.toFixed(2)+'</b></div>';
+  if(c.claimed){btn.disabled=true;btn.style.opacity=.4;btn.innerText='NA-CLAIM NA ✅';}
+  else{btn.disabled=false;btn.style.opacity=1;btn.innerText='CLAIM ₱'+c.total.toFixed(2);}
+ }
+ document.getElementById('promoStats').innerHTML=html;
+ document.getElementById('promoModal').classList.add('show');
+}
+function claimPromo(){
+ let c=promoEnsure(); loyaltyCheck(); if(!c||c.claimed||c.total<=0)return;
+ let nick=currentUser(); let a=getAccounts(); if(!a[nick])return;
+ a[nick].promoClaim.claimed=true; saveAccounts(a);
+ balance=Math.round((balance+c.total)*100)/100;
+ localStorage.setItem('pisoplay_balance',balance);
+ let tl=(parseFloat(localStorage.getItem('pisoplay_turnoverLeft'))||0)+c.total*2;
+ localStorage.setItem('pisoplay_turnoverLeft',tl);
+ syncFromGames(); addHistory('promo',c.total); saveBalance();
+ alert('Na-claim mo ang ₱'+c.total.toFixed(2)+' cashback at rebate!\nMay x2 turnover ito. Kailangan mo pang makapagtaya ng ₱'+tl.toFixed(2)+' bago makapag-withdraw.');
+ openPromo();
+}
+function openWallet(){
+ if(!requireLogin())return;
+ syncFromGames();
+ let a=getAccounts(); let ac=a[currentUser()]; if(!ac)return;
+ let hist=ac.history||[];
+ document.getElementById('walletStats').innerHTML=
+  '<div class="profStat"><span>Balance</span><b>₱'+balance.toFixed(2)+'</b></div>';
+ document.getElementById('walletHistoryList').innerHTML=hist.length?hist.map(function(h){
+  let dep=h.type!=='withdraw';
+  return '<div class="histRow"><span>'+(h.type==='promo'?'🎁 Cashback/Rebate':dep?'⬇️ Deposit':'⬆️ Withdraw')+'<small>'+h.time+'</small></span>'+
+   '<span style="color:'+(dep?'#00e676':'#ef4444')+';font-weight:900">'+(dep?'+':'-')+'₱'+h.amount.toLocaleString()+
+   '<small style="color:#9fb3ff;font-weight:normal">Balance: ₱'+(h.balance||0).toFixed(2)+'</small></span></div>';
+ }).join(''):'<p style="text-align:left">Wala ka pang deposit o withdraw.</p>';
+ document.getElementById('walletModal').classList.add('show');
+}
+function openProfile(){
+ if(!requireLogin())return;
+ syncFromGames();
+ let a=getAccounts(); let ac=a[currentUser()]; if(!ac)return;
+ let hist=ac.history||[];
+ let totDep=0,totWd=0;
+ hist.forEach(function(h){if(h.type==='deposit')totDep+=h.amount;else if(h.type==='withdraw')totWd+=h.amount;});
+ let rtp=ac.balBet>0?Math.round(ac.balWin/ac.balBet*100):0;
+ document.getElementById('profileStats').innerHTML=
+  '<div class="profStat"><span>Nickname</span><b>'+ac.nick+(ac.admin?' 🛡️':'')+'</b></div>'+
+  '<div class="profStat"><span>Balance</span><b>₱'+balance.toFixed(2)+'</b></div>'+
+  '<div class="profStat"><span>Total deposit</span><b>₱'+totDep.toLocaleString()+'</b></div>'+
+  '<div class="profStat"><span>Total withdraw</span><b>₱'+totWd.toLocaleString()+'</b></div>'+
+  '<div class="profStat"><span>Total bet units</span><b>'+Math.round(ac.balBet||0)+'</b></div>'+
+  '<div class="profStat"><span>Total win units</span><b>'+Math.round(ac.balWin||0)+'</b></div>'+
+  '<div class="profStat"><span>RTP mo</span><b>'+rtp+'%</b></div>'+
+  '<div class="profStat"><span>Loyalty day</span><b>'+loyaltyDay(loyaltyOf(ac))+' / 30</b></div>'+
+  '<div class="profStat"><span>Loyalty pool</span><b>₱'+loyaltyPoolCalc(ac).toFixed(2)+'</b></div>'+
+  '<div class="profStat"><span>Free spins</span><b>'+(loyaltyOf(ac).freeSpins||0)+'</b></div>'+
+  '<div class="profStat"><span>Turnover kulang pa</span><b>'+((ac.turnoverLeft||0)>0?'₱'+ac.turnoverLeft.toFixed(2):'Tapos na ✅')+'</b></div>';
+ document.getElementById('profileModal').classList.add('show');
+}
+
+function adminHistory(key){
+ syncFromGames();
+ let a=getAccounts(); let ac=a[key]; if(!ac)return;
+ let hist=ac.history||[];
+ let totDep=0,totWd=0;
+ hist.forEach(function(h){if(h.type==='deposit')totDep+=h.amount;else if(h.type==='withdraw')totWd+=h.amount;});
+ document.getElementById('adminHistTitle').innerText='👤 '+ac.nick+(ac.admin?' 🛡️':'');
+ document.getElementById('adminHistStats').innerHTML=
+  '<div class="profStat"><span>Balance</span><b>₱'+(ac.balance||0).toFixed(2)+'</b></div>'+
+  '<div class="profStat"><span>Total deposit</span><b>₱'+totDep.toLocaleString()+'</b></div>'+
+  '<div class="profStat"><span>Total withdraw</span><b>₱'+totWd.toLocaleString()+'</b></div>'+
+  '<div class="profStat"><span>Turnover kulang pa</span><b>'+((ac.turnoverLeft||0)>0?'₱'+ac.turnoverLeft.toFixed(2):'Tapos na ✅')+'</b></div>';
+ document.getElementById('adminHistList').innerHTML=hist.length?hist.map(function(h){
+  let dep=h.type!=='withdraw';
+  return '<div class="histRow"><span>'+(h.type==='promo'?'🎁 Cashback/Rebate':dep?'⬇️ Deposit':'⬆️ Withdraw')+'<small>'+h.time+'</small></span>'+
+   '<span style="color:'+(dep?'#00e676':'#ef4444')+';font-weight:900">'+(dep?'+':'-')+'₱'+h.amount.toLocaleString()+
+   '<small style="color:#9fb3ff;font-weight:normal">Balance: ₱'+(h.balance||0).toFixed(2)+'</small></span></div>';
+ }).join(''):'<p style="text-align:left">Wala pang deposit o withdraw ang player na ito.</p>';
+ document.getElementById('adminHistModal').classList.add('show');
+}
+function openAdmin(){
+ let a=getAccounts(); let me=a[currentUser()];
+ if(!me||!me.admin)return;
+ syncFromGames(); a=getAccounts();
+ let totBal=0,totBet=0,totWin=0,html='';
+ Object.keys(a).forEach(function(key){
+  let ac=a[key]; totBal+=ac.balance||0; totBet+=ac.balBet||0; totWin+=ac.balWin||0;
+  let rtp=ac.balBet>0?Math.round(ac.balWin/ac.balBet*100):0;
+  html+='<div class="acctRow"><b>'+ac.nick+'</b>'+(ac.admin?' 🛡️':'')+'<br>Balance: ₱'+(ac.balance||0).toFixed(2)+
+   ' | Bet units: '+Math.round(ac.balBet||0)+' | Win units: '+Math.round(ac.balWin||0)+' | RTP: '+rtp+'% | Turnover kulang: ₱'+(ac.turnoverLeft||0).toFixed(2)+'<br>'+
+   '<input id="amt-'+key.replace(/[^a-z0-9]/g,'_')+'" type="number" placeholder="Amount" style="width:90px;padding:6px;border-radius:7px;border:1px solid #2b3a7a;background:#0b1226;color:#fff;margin:4px 3px 0 0">'+
+   '<button onclick="adminAdjustCustom(\''+key+'\',1)">+ Dagdag</button>'+
+   '<button onclick="adminAdjustCustom(\''+key+'\',-1)">- Bawas</button><br>'+
+   '<button onclick="adminResetBalancer(\''+key+'\')">Reset balancer</button>'+
+   '<button onclick="adminHistory(\''+key+'\')">History</button>'+
+   (ac.admin?'':'<button onclick="adminDelete(\''+key+'\')">Delete</button>')+'</div>';
+ });
+ document.getElementById('adminTotals').innerText='Accounts: '+Object.keys(a).length+
+  ' | Total balance: ₱'+totBal.toFixed(2)+' | Total bet units: '+Math.round(totBet)+
+  ' | Total win units: '+Math.round(totWin)+' | Platform RTP: '+(totBet>0?Math.round(totWin/totBet*100):0)+'%';
+ document.getElementById('adminList').innerHTML=html||'<p>Wala pang account.</p>';
+ document.getElementById('adminModal').classList.add('show');
+}
+function adminAdjust(key,amount){
+ let a=getAccounts(); if(!a[key])return;
+ a[key].balance=Math.max(0,Math.round(((a[key].balance||0)+amount)*100)/100);
+ a[key].check=acctCheck(key,a[key]); saveAccounts(a);
+ if(key===currentUser())loadAccountToActive(key);
+ saveBalance(); openAdmin();
+}
+
+function adminAdjustCustom(key,sign){
+ let inp=document.getElementById('amt-'+key.replace(/[^a-z0-9]/g,'_'));
+ let amount=parseFloat(inp?inp.value:'');
+ if(isNaN(amount)||amount<=0){alert('Maglagay ka muna ng amount.');return;}
+ adminAdjust(key,sign*amount);
+}
+function adminResetBalancer(key){
+ let a=getAccounts(); if(!a[key])return;
+ a[key].balBet=0;a[key].balWin=0;a[key].check=acctCheck(key,a[key]);saveAccounts(a);
+ if(key===currentUser())loadAccountToActive(key);
+ openAdmin();
+}
+function adminDelete(key){
+ if(!confirm('I-delete ang account na '+key+'?'))return;
+ let a=getAccounts(); delete a[key]; saveAccounts(a);
+ openAdmin();
+}
+syncFromGames();
+if(currentUser())loadAccountToActive(currentUser());
+function saveBalance(){
+ localStorage.setItem('pisoplay_balance',balance);
+ document.getElementById('balance').innerText=currentUser()?balance.toLocaleString('en-PH',{minimumFractionDigits:2}):'Mag-sign in';
+ document.querySelectorAll('.balance2').forEach(e=>e.innerText=balance.toLocaleString('en-PH',{minimumFractionDigits:2}));
+}
+function addBalance(a){balance+=a;saveBalance();}
+function topUp(){openDeposit();}
+const games=[
+ {id:'fortune_gems',name:'FORTUNE GEMS',cat:'slots',icon:'💎',cls:'g1',tag:'Slots'},
+ {id:'gem_rush',name:'GEM RUSH',cat:'slots',icon:'💠',cls:'g2',tag:'Slots'},
+ {id:'golden_ace',name:'GOLDEN ACE',cat:'slots',icon:'🃏',cls:'g3',tag:'Slots • Hot'},
+ {id:'golden_ace_2',name:'GOLDEN ACE 2',cat:'slots',icon:'👑',cls:'g5',tag:'Slots • New'},
+ {id:'pinoy_roleta',name:'PINOY ROLETA',cat:'table',icon:'🎡',cls:'g4',tag:'Table'}];
+function renderGames(filter){
+ filter=filter||'all';
+ const grid=document.getElementById('gamesGrid');grid.innerHTML='';
+ games.filter(g=>filter=='all'||g.cat==filter||(filter=='new'&&g.id=='golden_ace_2')).forEach(g=>{
+  grid.innerHTML+='<div class="card" onclick="openGame(\''+g.id+'\',\''+g.name+'\')"><div class="thumb '+g.cls+'">'+g.icon+'</div><div class="cardInfo"><b>'+g.name+'</b><small>'+g.tag+'</small><button class="playBtn">PLAY</button></div></div>';});
+}
+function filterGames(cat,btn){document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderGames(cat);}
+function openGame(id,name){
+ if(!requireLogin())return;
+ saveBalance();
+ const files={fortune_gems:'FortuneGems.html',gem_rush:'GemRush.html',golden_ace:'GoldenAce.html',golden_ace_2:'GoldenAce2.html',pinoy_roleta:'PinoyRoleta.html'};
+ if(files[id]){location.href=files[id];}
+}
+function closeGame(){}
+let slideIndex=0;
+setInterval(function(){const s=document.querySelectorAll('.slide'),d=document.querySelectorAll('.dot');
+ s[slideIndex].classList.remove('active');d[slideIndex].classList.remove('active');
+ slideIndex=(slideIndex+1)%s.length;s[slideIndex].classList.add('active');d[slideIndex].classList.add('active');},3000);
+renderGames();refreshUserUI();saveBalance();
+</script>
+</body>
+</html>
