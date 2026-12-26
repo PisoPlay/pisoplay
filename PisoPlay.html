@@ -1,4 +1,4 @@
-<!-- PisoPlay lobby v17 - Color Game + Dice removed -->
+<!-- PisoPlay lobby v19 - Color Game + Dice removed -->
 <!DOCTYPE html>
 <html lang="tl">
 <head><style>
@@ -277,7 +277,7 @@ function enterLobby(){
  if(typeof currentScreen!=='undefined')currentScreen=1;
 }
 </script>
-<div style="position:fixed;bottom:86px;right:8px;font-size:12px;font-weight:900;color:#ffc107;background:rgba(0,0,0,.7);padding:3px 8px;border-radius:8px;z-index:99999;pointer-events:none">lobby v17</div>
+<div style="position:fixed;bottom:86px;right:8px;font-size:12px;font-weight:900;color:#ffc107;background:rgba(0,0,0,.7);padding:3px 8px;border-radius:8px;z-index:99999;pointer-events:none">lobby v19</div>
 <div id="lobby">
 
 <header><div><div class="logo">PISO<span>PLAY</span></div><div class="slogan">Piso lang, Panalo na!</div></div>
@@ -443,11 +443,12 @@ let sbSyncTimer=null;
 function syncToServer(){
  let token=localStorage.getItem('pisoplay_sb_token');let uid=localStorage.getItem('pisoplay_sb_uid');
  if(!token||!uid)return;
+ let a=getAccounts();let ac=a[currentUser()]||{};
+ let payload={balance:balance,bal_bet:ac.balBet||0,bal_win:ac.balWin||0,turnover_left:ac.turnoverLeft||0};
  clearTimeout(sbSyncTimer);
  sbSyncTimer=setTimeout(function(){
-  let a=getAccounts();let ac=a[currentUser()]||{};
-  fetch(SB_URL+'/rest/v1/players?id=eq.'+uid,{method:'PATCH',headers:Object.assign(sbHeaders(token),{'Prefer':'return=minimal'}),body:JSON.stringify({balance:balance,bal_bet:ac.balBet||0,bal_win:ac.balWin||0,turnover_left:ac.turnoverLeft||0})}).catch(function(){});
- },800);
+  fetch(SB_URL+'/rest/v1/players?id=eq.'+uid,{method:'PATCH',headers:Object.assign(sbHeaders(token),{'Prefer':'return=minimal'}),body:JSON.stringify(payload)}).catch(function(){});
+ },300);
 }
 async function submitAuth(){
  let email=document.getElementById('authEmail').value.trim();
@@ -707,28 +708,46 @@ function adminHistory(key){
  }).join(''):'<p style="text-align:left">Wala pang deposit o withdraw ang player na ito.</p>';
  document.getElementById('adminHistModal').classList.add('show');
 }
-function openAdmin(){
+async function openAdmin(){
  let a=getAccounts(); let me=a[currentUser()];
  if(!me||!me.admin)return;
- syncFromGames(); a=getAccounts();
- let totBal=0,totBet=0,totWin=0,html='';
- Object.keys(a).forEach(function(key){
-  let ac=a[key]; totBal+=ac.balance||0; totBet+=ac.balBet||0; totWin+=ac.balWin||0;
-  let rtp=ac.balBet>0?Math.round(ac.balWin/ac.balBet*100):0;
-  html+='<div class="acctRow"><b>'+ac.nick+'</b>'+(ac.admin?' 🛡️':'')+'<br>Balance: ₱'+(ac.balance||0).toFixed(2)+
-   ' | Bet units: '+Math.round(ac.balBet||0)+' | Win units: '+Math.round(ac.balWin||0)+' | RTP: '+rtp+'% | Turnover kulang: ₱'+(ac.turnoverLeft||0).toFixed(2)+'<br>'+
-   '<input id="amt-'+key.replace(/[^a-z0-9]/g,'_')+'" type="number" placeholder="Amount" style="width:90px;padding:6px;border-radius:7px;border:1px solid #2b3a7a;background:#0b1226;color:#fff;margin:4px 3px 0 0">'+
-   '<button onclick="adminAdjustCustom(\''+key+'\',1)">+ Dagdag</button>'+
-   '<button onclick="adminAdjustCustom(\''+key+'\',-1)">- Bawas</button><br>'+
-   '<button onclick="adminResetBalancer(\''+key+'\')">Reset balancer</button>'+
-   '<button onclick="adminHistory(\''+key+'\')">History</button>'+
-   (ac.admin?'':'<button onclick="adminDelete(\''+key+'\')">Delete</button>')+'</div>';
- });
- document.getElementById('adminTotals').innerText='Accounts: '+Object.keys(a).length+
-  ' | Total balance: ₱'+totBal.toFixed(2)+' | Total bet units: '+Math.round(totBet)+
-  ' | Total win units: '+Math.round(totWin)+' | Platform RTP: '+(totBet>0?Math.round(totWin/totBet*100):0)+'%';
- document.getElementById('adminList').innerHTML=html||'<p>Wala pang account.</p>';
+ syncFromGames();
  document.getElementById('adminModal').classList.add('show');
+ document.getElementById('adminList').innerHTML='<p>Loading galing server...</p>';
+ try{
+  let token=localStorage.getItem('pisoplay_sb_token');
+  let rows=await sbFetch('/rest/v1/players?select=*&order=created_at.asc',{headers:sbHeaders(token)});
+  let totBal=0,totBet=0,totWin=0,html='';
+  rows.forEach(function(ac){
+   totBal+=parseFloat(ac.balance)||0;totBet+=parseFloat(ac.bal_bet)||0;totWin+=parseFloat(ac.bal_win)||0;
+   let rtp=ac.bal_bet>0?Math.round(ac.bal_win/ac.bal_bet*100):0;
+   let safeId=ac.id.replace(/[^a-z0-9]/gi,'_');
+   html+='<div class="acctRow"><b>'+ac.nickname+'</b>'+(ac.is_admin?' 🛡️':'')+'<br>Balance: ₱'+(parseFloat(ac.balance)||0).toFixed(2)+
+    ' | Bet units: '+Math.round(ac.bal_bet||0)+' | Win units: '+Math.round(ac.bal_win||0)+' | RTP: '+rtp+'% | Turnover kulang: ₱'+(parseFloat(ac.turnover_left)||0).toFixed(2)+'<br>'+
+    '<input id="amt-'+safeId+'" type="number" placeholder="Amount" style="width:90px;padding:6px;border-radius:7px;border:1px solid #2b3a7a;background:#0b1226;color:#fff;margin:4px 3px 0 0">'+
+    '<button onclick="adminAdjustServer(\''+ac.id+'\',\''+ac.nickname+'\',1)">+ Dagdag</button>'+
+    '<button onclick="adminAdjustServer(\''+ac.id+'\',\''+ac.nickname+'\',-1)">- Bawas</button></div>';
+  });
+  document.getElementById('adminTotals').innerText='Accounts: '+rows.length+
+   ' | Total balance: ₱'+totBal.toFixed(2)+' | Total bet units: '+Math.round(totBet)+
+   ' | Total win units: '+Math.round(totWin)+' | Platform RTP: '+(totBet>0?Math.round(totWin/totBet*100):0)+'%';
+  document.getElementById('adminList').innerHTML=html||'<p>Wala pang account sa server.</p>';
+ }catch(e){
+  document.getElementById('adminList').innerHTML='<p>Hindi makuha sa server: '+e.message+'</p>';
+ }
+}
+async function adminAdjustServer(id,nickname,sign){
+ let inp=document.getElementById('amt-'+id.replace(/[^a-z0-9]/gi,'_'));
+ let amount=parseFloat(inp?inp.value:'');
+ if(isNaN(amount)||amount<=0){alert('Maglagay ka muna ng amount.');return;}
+ try{
+  let token=localStorage.getItem('pisoplay_sb_token');
+  let rows=await sbFetch('/rest/v1/players?id=eq.'+id+'&select=balance',{headers:sbHeaders(token)});
+  let newBal=Math.max(0,Math.round(((parseFloat(rows[0].balance)||0)+sign*amount)*100)/100);
+  await sbFetch('/rest/v1/players?id=eq.'+id,{method:'PATCH',headers:Object.assign(sbHeaders(token),{'Prefer':'return=minimal'}),body:JSON.stringify({balance:newBal})});
+  alert(nickname+': bagong balance ₱'+newBal.toFixed(2));
+  openAdmin();
+ }catch(e){alert(e.message);}
 }
 function adminAdjust(key,amount){
  let a=getAccounts(); if(!a[key])return;
